@@ -6,7 +6,7 @@ Arthur forneceu `TripMaster AI - tela via Webhook - 8 agentes (1).json`. O expor
 
 **Limite desta atualização:** a alteração foi integrada estaticamente. Ela ainda não foi importada no editor n8n, e não houve execução real do Webhook ou inferência dos oito papéis. As diferenças de opções padrão presentes no export recebido devem ser conferidas no editor durante a importação; veja [GUIA-CONEXAO-TELA-N8N-LMSTUDIO.md](GUIA-CONEXAO-TELA-N8N-LMSTUDIO.md).
 
-O projeto é publicado no repositório privado [Arthurzinho943/TripMaster-AI](https://github.com/Arthurzinho943/TripMaster-AI). A pasta local usa a branch `main` e esse endereço como `origin`. Os pacotes datados em `entregas/` são snapshots de transferência, enquanto os arquivos da raiz são a referência atual.
+O projeto está no repositório público [Arthurzinho943/TripMaster-AI](https://github.com/Arthurzinho943/TripMaster-AI). Link para copiar e compartilhar: https://github.com/Arthurzinho943/TripMaster-AI. A pasta local usa a branch `main` e esse endereço como `origin`. Os pacotes datados em `entregas/` são snapshots de transferência, enquanto os arquivos da raiz são a referência atual.
 
 ## Estado anterior — interface e Webhook preparados, 26/11/2026
 
