@@ -1,0 +1,71 @@
+{
+  "criado_em": "2026-11-25T22:45:52.740Z",
+  "story": "TM-001 AC-03/04/05/06",
+  "escopo": "Code nodes serializados executados em VM com respostas fixas/adversariais; não é motor n8n nem inferência",
+  "workflow_sha256": "8f3ce1ce162553e745b5da1e398497c9a4aa7b6ea950876a7f91a4844fe73820",
+  "total": 15,
+  "passou": 15,
+  "falhou": 0,
+  "checks": [
+    {
+      "nome": "Caminho completo calcula 84000 + 8400 centavos sem inventar saldo",
+      "status": "PASS"
+    },
+    {
+      "nome": "Perfil espaços em origem/período para após uma chamada",
+      "status": "PASS"
+    },
+    {
+      "nome": "Destino ausente permite recomendação e preserva destino recomendado na saída",
+      "status": "PASS"
+    },
+    {
+      "nome": "Financeiro rejeita narrativa antiga e campos adicionais",
+      "status": "PASS"
+    },
+    {
+      "nome": "Financeiro não aceita IDs herdados do protótipo",
+      "status": "PASS"
+    },
+    {
+      "nome": "Apresentação rejeita preços e garantias por campos extras e ordem inválida",
+      "status": "PASS"
+    },
+    {
+      "nome": "Prosa não verificada dos especialistas não é promovida ao título/resumo factual",
+      "status": "PASS"
+    },
+    {
+      "nome": "Revisão recebe plano completo e restrição definida antes",
+      "status": "PASS"
+    },
+    {
+      "nome": "Roteiro deve cobrir todos os dias sem repetição",
+      "status": "PASS"
+    },
+    {
+      "nome": "Roteiro original e alertas não são descartados pela composição",
+      "status": "PASS"
+    },
+    {
+      "nome": "Revisão negativa prevalece sobre ordem editorial",
+      "status": "PASS"
+    },
+    {
+      "nome": "Excesso de um centavo prevalece mesmo com revisão favorável",
+      "status": "PASS"
+    },
+    {
+      "nome": "Uma sobra de um centavo é preservada em análise e alertas",
+      "status": "PASS"
+    },
+    {
+      "nome": "JSON inválido e truncamento dos seletores não geram sucesso",
+      "status": "PASS"
+    },
+    {
+      "nome": "Grafo tem nove POST locais e não possui retry automático",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "data_utc": "2026-12-01T23:07:39.390Z",
+  "escopo": "Validacao estrutural e Code nodes em VM com respostas LLM simuladas. Nenhuma chamada de rede, inferencia ou execucao n8n real.",
+  "n8n_alvo": "2.47.7",
+  "total": 22,
+  "aprovados": 22,
+  "testes": [
+    {
+      "nome": "Workflow reproduzivel a partir de oito prompts",
+      "status": "PASS"
+    },
+    {
+      "nome": "Grafo sem ciclos, conexoes validas e nos alcancaveis",
+      "status": "PASS"
+    },
+    {
+      "nome": "Code nodes compilam; HTTP sem retry nem falso sucesso",
+      "status": "PASS"
+    },
+    {
+      "nome": "Caminho feliz9chamadas8papeis total418000 com aviso estimativa",
+      "status": "PASS"
+    },
+    {
+      "nome": "Fronteira418000 passa;417999 excede1 mesmo se orquestrador aprova",
+      "status": "PASS"
+    },
+    {
+      "nome": "Faltantes e contradicoes param em uma chamada sem custos",
+      "status": "PASS"
+    },
+    {
+      "nome": "Entrada vazia/adversarial e endpoint externo bloqueados",
+      "status": "PASS"
+    },
+    {
+      "nome": "Modelo ausente e erro API falham",
+      "status": "PASS"
+    },
+    {
+      "nome": "Valores negativos/null/string e quantidade fracionaria rejeitados",
+      "status": "PASS"
+    },
+    {
+      "nome": "Hospedagem e alimentacao exigem quantidades corretas",
+      "status": "PASS"
+    },
+    {
+      "nome": "Malformed JSON, truncamento e campo extra rejeitados",
+      "status": "PASS"
+    },
+    {
+      "nome": "Thinking vazio aceito; nao vazio rejeitado",
+      "status": "PASS"
+    },
+    {
+      "nome": "Apresentacao copia roteiro e rejeita prosa ou roteiro extras",
+      "status": "PASS"
+    },
+    {
+      "nome": "Revisao negativa preservada no status e conflitos",
+      "status": "PASS"
+    },
+    {
+      "nome": "Datas invertidas/impossiveis e teto9chamadas bloqueados",
+      "status": "PASS"
+    },
+    {
+      "nome": "Perfil so com espacos para antes do planejamento e lista campos ausentes",
+      "status": "PASS"
+    },
+    {
+      "nome": "Destino recomendado e propostas originais sobrevivem sem alterar quatro campos publicos",
+      "status": "PASS"
+    },
+    {
+      "nome": "Revisao recebe plano original e especialistas recebem ressalvas anteriores",
+      "status": "PASS"
+    },
+    {
+      "nome": "Experiencias rejeita dias omitidos duplicados ou fora da duracao",
+      "status": "PASS"
+    },
+    {
+      "nome": "Financeiro completo rejeita prosa livre ID desconhecido e ID herdado",
+      "status": "PASS"
+    },
+    {
+      "nome": "Apresentacao rejeita ordem invalida e produz mesmos fatos em ambas ordens",
+      "status": "PASS"
+    },
+    {
+      "nome": "Textos livres de origem nao entram no titulo resumo ou fatos financeiros",
+      "status": "PASS"
+    }
+  ],
+  "tamanhos_payload_primeira_fixture": [
+    {
+      "agente": "perfil",
+      "caracteres_prompt_schema": 3933
+    },
+    {
+      "agente": "planejar",
+      "caracteres_prompt_schema": 3687
+    },
+    {
+      "agente": "destinos",
+      "caracteres_prompt_schema": 2640
+    },
+    {
+      "agente": "transporte",
+      "caracteres_prompt_schema": 3107
+    },
+    {
+      "agente": "hospedagem",
+      "caracteres_prompt_schema": 3242
+    },
+    {
+      "agente": "experiencias",
+      "caracteres_prompt_schema": 4008
+    },
+    {
+      "agente": "financeiro",
+      "caracteres_prompt_schema": 2777
+    },
+    {
+      "agente": "revisar",
+      "caracteres_prompt_schema": 5954
+    },
+    {
+      "agente": "apresentacao",
+      "caracteres_prompt_schema": 1955
+    }
+  ],
+  "nota_contexto": "Contagem de caracteres nao comprova tokens. Medir com tokenizador real no LM Studio; contexto4096 ainda pendente.",
+  "pendentes": [
+    "Importacao e execucao n8n real",
+    "Inferencia LM Studio real",
+    "Medicao contexto memoria latencia",
+    "Revisao semantica humana"
+  ]
+}

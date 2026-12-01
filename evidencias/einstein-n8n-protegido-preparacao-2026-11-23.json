@@ -1,0 +1,12 @@
+{
+  "story": "TM-001 AC-04/AC-05/AC-06",
+  "criado_em": "2026-11-23T13:08:35.398Z",
+  "workflow_id": "0fa529ae5980bfdf",
+  "workflow_name": "TripMaster TESTES Einstein PROTEGIDO 2026-11-23",
+  "active": false,
+  "teto_reais": "4000.00",
+  "workflow_sha256": "f77ce301ab26e2801e44bed9fdb70146bd74fd2356e7e604e961f9babe10e18c",
+  "copia_sha256": "de2710cc22d941a9ab06bcb58bdfa8a5010b3ea1d334b6dfbc8529e0c6e7b6d3",
+  "contrato": "einstein-selecao-v1",
+  "inferencia_executada": false
+}

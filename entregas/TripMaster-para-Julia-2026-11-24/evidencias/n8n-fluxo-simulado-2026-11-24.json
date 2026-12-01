@@ -1,0 +1,23 @@
+{
+  "data_utc": "2026-11-24T21:48:20.285Z",
+  "inicio_utc": "2026-11-24T21:48:08.709Z",
+  "fim_utc": "2026-11-24T21:48:18.505Z",
+  "tipo": "execucao real do motor n8n com respostas simuladas; nenhuma inferencia",
+  "n8n": "2.47.7",
+  "workflow_id": "4kTSioqQZAiSxiiT",
+  "status_execucao": "success",
+  "ultimo_no": "Proposta final e evidencias",
+  "nos_executados": 34,
+  "modo_execucao": "SIMULADO_SEM_IA",
+  "status_proposta": "dentro_do_orcamento_estimado",
+  "interacoes_simuladas": 9,
+  "chamadas_llm_reais": 0,
+  "etapas_simuladas": 9,
+  "custos_centavos": {
+    "subtotal": 380000,
+    "reserva": 38000,
+    "total": 418000,
+    "teto": 800000,
+    "saldo": 382000
+  }
+}

@@ -1,0 +1,23 @@
+# Dependências instaladas localmente
+node_modules/
+
+# Variáveis locais e segredos
+.env
+.env.*
+!.env.example
+
+# Saídas temporárias e logs locais
+*.log
+*.tmp
+*.bak
+
+# Diagnóstico gerado para uma máquina específica
+docs/diagnostico-atual.json
+docs/diagnostico-atual.md
+docs/CONTEXTO-PARA-CHATGPT.txt
+
+# Arquivos do sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

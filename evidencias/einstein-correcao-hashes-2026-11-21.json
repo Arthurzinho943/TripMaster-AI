@@ -1,0 +1,39 @@
+{
+  "story": "TM-001 AC-05/AC-06",
+  "criado_em": "2026-11-21T20:55:24.539Z",
+  "arquivos": [
+    {
+      "arquivo": "evidencias/antes-correcao-2026-11-21/gerar-financeiro.mjs",
+      "sha256": "95f959dff2109ec2fc8d7695b8533e2e671c42e59d86541a9b0fac79203691e5"
+    },
+    {
+      "arquivo": "evidencias/antes-correcao-2026-11-21/testar-einstein-10.mjs",
+      "sha256": "c5ac9e57952affab1b4f2f9b4d69771ac796d8432ba0b28879c72440310ed22b"
+    },
+    {
+      "arquivo": "evidencias/antes-correcao-2026-11-21/tripmaster-financeiro.n8n.json",
+      "sha256": "3c86a1ae168b5c0c4bd39299cbec5bf2e277c781502c37c78a4375eee4e85c26"
+    },
+    {
+      "arquivo": "scripts/gerar-financeiro.mjs",
+      "sha256": "c8b4d648dba05ea4f3b4e2fce19b393b0b77ec5c56dad9fe337abb2075c51715"
+    },
+    {
+      "arquivo": "scripts/testar-einstein-10.mjs",
+      "sha256": "6c22c798ed9840e4099f31fb74934d997af61fd99b8ae52e6206da47621bee64"
+    },
+    {
+      "arquivo": "workflows/tripmaster-financeiro.n8n.json",
+      "sha256": "481aa1cb7e394ebdd86b597da5282706c8be2de761a8da24116f76b3c425ebfa"
+    },
+    {
+      "arquivo": "workflows/tripmaster-ai.n8n.json",
+      "sha256": "75ebbf0b4bd49a5d458bfda9893c673e38a7d26fd689397de71a532cca898a77"
+    },
+    {
+      "arquivo": "prompts/06-financeiro.md",
+      "sha256": "20b7172aa462633635e3392f9f950cdde3e653d4dea4cc706cd5048efad679aa"
+    }
+  ],
+  "observacao": "Fluxo completo e prompt compartilhado apenas lidos para hash; nenhuma infer?ncia."
+}

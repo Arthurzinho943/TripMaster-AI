@@ -1,0 +1,194 @@
+{
+  "date_utc": "2026-11-24T12:27:54.042Z",
+  "mode": "Read-only audit; serialized Code nodes in VM; simulated responses; no inference/import/install/generation",
+  "hashes": {
+    "workflows/tripmaster-ai.n8n.json": "75ebbf0b4bd49a5d458bfda9893c673e38a7d26fd689397de71a532cca898a77",
+    "workflows/tripmaster-financeiro.n8n.json": "f77ce301ab26e2801e44bed9fdb70146bd74fd2356e7e604e961f9babe10e18c",
+    "scripts/gerar-workflow.mjs": "507792f9ae420f5abdbf889e869730467ca342635957e4cc5ee1d6fdf7df26d7",
+    "scripts/gerar-financeiro.mjs": "2baf279c36d517126f2c378bb6515a57e9ef96211d3602afb0a3b70b140041b8",
+    "validacao-tecnica.json": "10d3e172938b17be4901323277e836c86c946229350e69b792768b7c47e809d7",
+    "evidencias/einstein-protecao-regressoes-2026-11-23.json": "bed22cbe7759dc996c2482e697a099b35930023f31b7b3d6622d210f3dde8653"
+  },
+  "observations": [
+    {
+      "name": "Graph and HTTP finite controls",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": {
+        "nodes": 36,
+        "code": 23,
+        "http": 10,
+        "llm_posts": 9,
+        "workflow_timeout": 1800
+      }
+    },
+    {
+      "name": "Initial request empty injection external endpoint invalid numeric dates rejected",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": {
+        "adversarial_cases": 8,
+        "model_absent_rejected": true
+      }
+    },
+    {
+      "name": "Happy path all serialized nodes",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": {
+        "status": "dentro_do_orcamento_estimado",
+        "total": 418000
+      }
+    },
+    {
+      "name": "Profile null essentials stop in one call",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": [
+        "Informar origem."
+      ]
+    },
+    {
+      "name": "Blank essential strings accepted as complete",
+      "kind": "reproduced_issue",
+      "assertion": "PASS",
+      "observed": {
+        "origem": " ",
+        "periodo": " ",
+        "status": "dentro_do_orcamento_estimado"
+      }
+    },
+    {
+      "name": "Monetary boundaries 0 and plus/minus one cent",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": [
+        {
+          "limit": 417999,
+          "status": "fora_do_orcamento",
+          "saldo": -1
+        },
+        {
+          "limit": 418000,
+          "status": "dentro_do_orcamento_estimado",
+          "saldo": 0
+        },
+        {
+          "limit": 418001,
+          "status": "dentro_do_orcamento_estimado",
+          "saldo": 1
+        }
+      ]
+    },
+    {
+      "name": "Negative fractional missing costs rejected",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": null
+    },
+    {
+      "name": "Invalid extra truncated JSON rejected",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": null
+    },
+    {
+      "name": "Real historical bad Financeiro prose still accepted by complete workflow",
+      "kind": "reproduced_issue",
+      "assertion": "PASS",
+      "observed": {
+        "raw_centavos_sent_to_finance": 418000,
+        "status": "dentro_do_orcamento_estimado",
+        "saldo": 1,
+        "accepted_prose": {
+          "analise": "Conclusao_calculada: Estimativa não verificada: total R$ 4.180,00, dentro do teto R$ 4.180,01, com saldo R$ 0,01.",
+          "economia_sugerida": "Hospedar em hotel de categoria superior, utilizar transporte público ou aplicativo, e optar por passeios de qualidade com opções de reserva.",
+          "alertas": [
+            "Teto de gastos atingido.",
+            "Saldo zero após despesas."
+          ]
+        }
+      }
+    },
+    {
+      "name": "Negative review reaches presentation and final output even if presentation omits it",
+      "kind": "control",
+      "assertion": "PASS",
+      "observed": {
+        "review_sent": {
+          "parecer": "revisar",
+          "conflitos": [
+            "Corrigir deslocamento."
+          ],
+          "orientacao_apresentacao": "Não vender proposta como pronta."
+        },
+        "status": "revisao_necessaria",
+        "pending": [
+          "Corrigir deslocamento."
+        ]
+      }
+    },
+    {
+      "name": "Apresentacao R$ summary blocked but reais text and title money accepted",
+      "kind": "reproduced_issue",
+      "assertion": "PASS",
+      "observed": {
+        "title": "Viagem garantida por R$ 1,00",
+        "summary": "Pacote aprovado e garantido por um real, total 1 real.",
+        "status": "dentro_do_orcamento_estimado",
+        "authoritative_total": 418000
+      }
+    },
+    {
+      "name": "Generic agent alerts retained but do not determine budget status",
+      "kind": "limitation",
+      "assertion": "PASS",
+      "observed": {
+        "status": "dentro_do_orcamento_estimado",
+        "pending": [
+          "Confirmar disponibilidade.",
+          "transporte: Preço não disponível; revisão humana necessária."
+        ]
+      }
+    },
+    {
+      "name": "Human date contradictions in Perfil text not independently checked",
+      "kind": "limitation",
+      "assertion": "PASS",
+      "observed": {
+        "periodo": "Volta 10 de julho de 2027; ida 14 de julho de 2027.",
+        "status": "dentro_do_orcamento_estimado"
+      }
+    },
+    {
+      "name": "Identifiable group-cost drift for paid passeio not checked",
+      "kind": "limitation",
+      "assertion": "PASS",
+      "observed": {
+        "group": 3,
+        "paid_passeio_qty": 2,
+        "total": 401500,
+        "note": "Descricao fixture: Passeio por pessoa. Contract has no explicit unit discriminator for arbitrary paid activity."
+      }
+    },
+    {
+      "name": "Complete and isolated internal finance contracts differ",
+      "kind": "integration_blocker",
+      "assertion": "PASS",
+      "observed": {
+        "complete_finance_input": [
+          "perfil",
+          "destino",
+          "instrucoes",
+          "restricoes",
+          "orcamentoCalculado"
+        ],
+        "complete_units": "centavos",
+        "isolated_contract": "alternativa_id enum; deterministic renderer",
+        "complete_contract": "analise/economia_sugerida/alertas free prose"
+      }
+    }
+  ],
+  "note": "PASS for reproduced_issue means bug/limitation reproduced, not software approved",
+  "canonical_hashes_unchanged": true
+}

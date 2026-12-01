@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripMaster AI | Guia de instalação, integração e entrega</title>
+<style>
+  @page { size: A4; margin: 16mm 17mm 17mm; }
+  * { box-sizing: border-box; }
+  html { color: #18352b; font-family: Arial, "Segoe UI", sans-serif; font-size: 10pt; }
+  body { margin: 0; background: #fff; line-height: 1.47; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { margin-bottom: 5mm; font-size: 30pt; line-height: 1.08; letter-spacing: -.7pt; color: #16452f; }
+  h2 { margin: 0 0 4mm; font-size: 20pt; letter-spacing: -.25pt; color: #16452f; }
+  h3 { margin: 0 0 2mm; font-size: 11pt; color: #1d6042; }
+  p { margin-bottom: 3mm; }
+  ul, ol { margin: 1.5mm 0 4mm; padding-left: 6mm; }
+  li { margin: 0 0 2mm; padding-left: 1mm; }
+  strong { color: #16452f; }
+  a { color: #116a87; text-decoration: none; overflow-wrap: anywhere; }
+  code, pre { font-family: Consolas, "Courier New", monospace; }
+  code { color: #144b3d; background: #f0f5f1; padding: .3mm 1mm; border-radius: 1mm; font-size: 9pt; }
+  pre { margin: 2mm 0 4mm; padding: 3mm 3.5mm; border: .3mm solid #d6e6dc; border-left: 1.2mm solid #278257; border-radius: 2mm; background: #f4f8f4; color: #18352b; font-size: 8.5pt; line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .kicker { margin-bottom: 3mm; color: #37805a; font-size: 8pt; font-weight: 700; letter-spacing: 1.2pt; text-transform: uppercase; }
+  .lead { max-width: 165mm; color: #526a60; font-size: 12pt; line-height: 1.48; }
+  .rule { height: 1mm; width: 26mm; margin: 6mm 0; background: #6fbd49; border-radius: 2mm; }
+  .brand { display: inline-flex; align-items: center; gap: 2.5mm; margin-bottom: 28mm; color: #174a31; font-weight: 700; font-size: 12pt; }
+  .brand-mark { display: inline-grid; place-items: center; width: 10mm; height: 10mm; border-radius: 3mm; background: #6ebb2f; color: white; font-size: 15pt; }
+  .cover { min-height: 263mm; padding-top: 8mm; }
+  .cover .lead { max-width: 154mm; }
+  .cover-bottom { margin-top: 21mm; padding: 6mm; border: .4mm solid #d9e8dc; border-radius: 3mm; background: #f4f8f2; }
+  .pill { display: inline-block; margin: 0 1.5mm 1.5mm 0; padding: 1.4mm 2.5mm; border-radius: 8mm; background: #e8f4df; color: #28603d; font-size: 8pt; font-weight: 700; }
+  .pill.warn { background: #fff0d3; color: #805900; }
+  .pill.todo { background: #e7eff8; color: #315d81; }
+  .flow { margin: 4mm 0; padding: 5mm; border: .4mm solid #dce9df; border-radius: 3mm; background: #f7faf7; color: #244d3a; font-weight: 700; text-align: center; line-height: 1.8; }
+  .flow span { color: #468861; }
+  .callout { margin: 3mm 0 4mm; padding: 3mm 4mm; border-left: 1.2mm solid #5da84d; border-radius: 1.5mm; background: #eff7e9; color: #365747; }
+  .callout.warn { border-left-color: #d5972b; background: #fff6e5; color: #6b542b; }
+  .callout.error { border-left-color: #c8554a; background: #fff0ed; color: #743e37; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0 4mm; }
+  .card { padding: 3.5mm 4mm; border: .35mm solid #dce7e0; border-radius: 2.5mm; background: #fbfcfa; }
+  .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+  .step { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; margin: 3mm 0; }
+  .num { display: grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: #1d6845; color: white; font-size: 9pt; font-weight: 700; }
+  .step p { margin: .5mm 0 0; }
+  .step-body { min-width: 0; }
+  table { width: 100%; margin: 3mm 0 4mm; border-collapse: collapse; font-size: 8.5pt; }
+  th { padding: 2.2mm; background: #1b5940; color: white; text-align: left; }
+  td { padding: 2.2mm; border-bottom: .3mm solid #dce6df; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f8f5; }
+  .small { color: #5c7168; font-size: 8.3pt; }
+  .tiny { color: #688076; font-size: 7.5pt; }
+  .label { display: block; margin-bottom: 1mm; color: #3b7b55; font-size: 7.4pt; font-weight: 700; letter-spacing: .8pt; text-transform: uppercase; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { position: relative; padding-left: 7mm; }
+  .checklist li::before { content: "□"; position: absolute; left: 0; top: -.2mm; color: #2b8050; font-size: 15pt; }
+  .footer { position: fixed; right: 0; bottom: -10mm; left: 0; padding-top: 2mm; border-top: .3mm solid #d8e3dc; color: #81948b; font-size: 7.4pt; }
+  .footer .right { float: right; }
+  .spacer { height: 2mm; }
+  @media screen { body { max-width: 210mm; margin: 10mm auto; padding: 16mm 17mm; box-shadow: 0 2mm 10mm #ccd4ce; } .page { min-height: 263mm; } .footer { display: none; } }
+</style>
+</head>
+<body>
+<div class="footer"><span>TripMaster AI · Guia de operação local para Julia · v03 · 26/11/2026</span><span class="right">Material de teste acadêmico</span></div>
+
+<section class="page cover">
+  <div class="brand"><span class="brand-mark">✦</span> TripMaster AI</div>
+  <div class="kicker">Guia completo de operação local · v03</div>
+  <h1>Da tela ao<br>workflow n8n</h1>
+  <p class="lead">Passo a passo para extrair o pacote, usar o modelo que já está instalado no LM Studio, importar o Webhook no n8n, testar a tela e preparar a entrega final do projeto.</p>
+  <div class="rule"></div>
+  <p><span class="pill">Windows</span><span class="pill">n8n Community 2.47.7</span><span class="pill">LM Studio local</span><span class="pill">Sem API paga</span></p>
+  <div class="flow">Tela no navegador <span>→</span> proxy local <span>→</span> Webhook n8n <span>→</span> LM Studio<br>LM Studio <span>→</span> n8n consolida <span>→</span> tela exibe a resposta</div>
+  <div class="cover-bottom">
+    <span class="label">Importante antes de começar</span>
+    <p>Este guia acompanha a v03 do pacote para Julia. A tela, o proxy e o JSON de Webhook estão preparados e passaram verificações locais. O Webhook ainda precisa ser importado e testado no computador da Julia com o modelo real.</p>
+    <p><span class="pill warn">Não é uma cotação</span><span class="pill warn">Não faz reserva nem compra</span><span class="pill todo">Use apenas dados fictícios</span></p>
+  </div>
+  <p class="tiny" style="margin-top:14mm">Elaborado a partir do pacote TripMaster-para-Julia-2026-11-26-v03.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">01 · orientação rápida</div>
+  <h2>O que você vai fazer</h2>
+  <p>Você vai manter três componentes abertos no mesmo computador. A tela não conversa com o modelo diretamente: ela envia o pedido ao n8n, e o n8n chama o modelo carregado no LM Studio.</p>
+  <div class="flow">1 · LM Studio ligado e modelo carregado<br>2 · n8n local ligado e workflow Webhook importado<br>3 · servidor da tela ligado e navegador em 127.0.0.1:8788</div>
+  <div class="grid">
+    <div class="card"><span class="label">Já está no ZIP</span><ul><li>Tela de conversa funcional.</li><li>Servidor local que encaminha o pedido.</li><li>Workflow com Webhook e os oito papéis.</li><li>Workflow manual, simulação e oito prompts.</li><li>Guia, pendências e evidências dos testes locais.</li></ul></div>
+    <div class="card"><span class="label">Você vai conferir</span><ul><li>Que seu n8n abre e aceita o workflow.</li><li>O ID exato do modelo disponível na API local.</li><li>Uma execução real pela tela.</li><li>Pedido completo e pedido incompleto.</li><li>Semântica, memória e tempo de resposta.</li></ul></div>
+  </div>
+  <div class="callout"><strong>Antes de concluir:</strong> a simulação validada anteriormente não chama IA. As verificações dos Code nodes também usam respostas fixas. A qualidade dos oito agentes só fica avaliada depois da execução real descrita neste guia.</div>
+  <h3>Os arquivos que você vai usar</h3>
+  <table><tr><th>Arquivo</th><th>Para que serve</th></tr>
+    <tr><td><code>workflows/tripmaster-ai-webhook.n8n.json</code></td><td>Workflow que recebe pedidos da tela.</td></tr>
+    <tr><td><code>mockups/chat-tripmaster.html</code></td><td>Interface do chat e do painel de resultado.</td></tr>
+    <tr><td><code>mockups/servidor-tripmaster.mjs</code></td><td>Servidor local da tela e proxy para o n8n.</td></tr>
+    <tr><td><code>workflows/tripmaster-simulado.n8n.json</code></td><td>Simulação fixa sem chamadas ao modelo.</td></tr></table>
+  <p class="small">O workflow <code>tripmaster-ai.n8n.json</code> começa manualmente e serve para depuração; ele não é o que conecta o campo de mensagem da tela.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">02 · preparar o pacote</div>
+  <h2>Passo 1 — extrair e conferir</h2>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>Localize o ZIP recebido: <code>TripMaster-para-Julia-2026-11-26-v03.zip</code>.</p></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>No Explorador de Arquivos, clique com o botão direito no ZIP e escolha <strong>Extrair Tudo…</strong>. Mantenha a pasta sugerida, que deve se chamar <code>TripMaster-para-Julia-2026-11-26-v03</code>, e clique em <strong>Extrair</strong>.</p></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>Abra a pasta extraída. Confira que aparecem <code>LEIA-PRIMEIRO.md</code>, <code>mockups</code>, <code>workflows</code>, <code>prompts</code> e <code>docs</code>. Não execute os arquivos JSON com duplo clique; o JSON será importado pelo editor n8n.</p></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>Abra o PowerShell. Rode o comando abaixo para confirmar que Node.js está disponível:</p><pre>node --version</pre><p>O ambiente de Arthur usou Node.js 24.18.0 e n8n 2.47.7. A instalação npm do n8n requer Node.js entre 20.19 e 24.x, inclusive [5]. Se o comando não for reconhecido ou a versão estiver fora dessa faixa, instale uma versão compatível pelo site oficial do Node.js antes de continuar.</p></div></div>
+  <div class="callout warn"><strong>Não misture versões do pacote.</strong> Use o ZIP v03. Os pacotes v02 não contêm a interface integrada ao Webhook e continuam úteis apenas como versões antigas de referência.</div>
+  <h3>Convenção para as três janelas</h3>
+  <table><tr><th>Janela</th><th>O que ficará aberto</th><th>Como encerrar</th></tr>
+    <tr><td>LM Studio</td><td>Modelo carregado e servidor local.</td><td>Desligar o servidor após o teste.</td></tr>
+    <tr><td>PowerShell A</td><td>n8n Community em execução.</td><td><code>Ctrl+C</code> no terminal do n8n.</td></tr>
+    <tr><td>PowerShell B</td><td>Servidor da tela, na pasta extraída.</td><td><code>Ctrl+C</code> no terminal da tela.</td></tr></table>
+</section>
+
+<section class="page">
+  <div class="kicker">03 · LM Studio</div>
+  <h2>Passo 2 — preparar o modelo local</h2>
+  <p>Como você já instalou ou baixou um modelo, não baixe outro por enquanto. Confirme que é um modelo de chat e que foi carregado na memória. Uma lista na API pode mostrar modelos baixados que não estão carregados.</p>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>Abra o LM Studio e carregue <strong>um único modelo de chat</strong>. Evite carregar outro modelo ou fazer downloads enquanto o teste estiver rodando.</p></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>Abra a aba <strong>Developer</strong>. Localize o controle <strong>Start server</strong> e ligue-o. Mantenha o servidor em <code>127.0.0.1</code> e porta <code>1234</code>; não habilite acesso à rede local.</p></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>Na mesma máquina, abra uma nova janela do PowerShell e execute:</p><pre>Invoke-RestMethod http://127.0.0.1:1234/v1/models</pre><p>O comando deve retornar uma lista de modelos em formato JSON.</p></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>Na saída, localize o valor <code>id</code> referente ao seu modelo de chat. Copie-o exatamente, incluindo maiúsculas/minúsculas, barras e hífens. Você vai colar esse ID no workflow.</p></div></div>
+  <div class="callout"><strong>Não copie o nome do arquivo GGUF por suposição.</strong> Copie o <code>id</code> que a API mostra. Confirme também na interface do LM Studio que aquele modelo está carregado, não apenas baixado.</div>
+  <h3>Se a consulta falhar</h3>
+  <ul><li><strong>Conexão recusada:</strong> confira se o Start server está ligado e se a porta exibida é 1234.</li><li><strong>Modelo não listado:</strong> confirme que carregou um modelo de chat e consulte o painel Developer.</li><li><strong>Pouca memória:</strong> feche programas desnecessários, mantenha um único modelo e pare se o computador ficar instável.</li></ul>
+  <p class="small">O fluxo usa <code>http://127.0.0.1:1234/v1</code> e chama <code>/models</code> e <code>/chat/completions</code>. O LM Studio documenta a API local e a listagem de modelos em seu servidor [1][2].</p>
+</section>
+
+<section class="page">
+  <div class="kicker">04 · n8n local</div>
+  <h2>Passo 3 — iniciar o n8n</h2>
+  <p>Use o n8n Community no mesmo computador do LM Studio. O modo local permite que o n8n alcance <code>127.0.0.1:1234</code>; um n8n hospedado na nuvem apontaria para a própria máquina da nuvem, não para o LM Studio do seu Windows.</p>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>Abra o PowerShell A. Se já houver um n8n aberto, teste primeiro <code>http://127.0.0.1:5678</code> no navegador. Não inicie uma segunda instância se o editor já estiver funcionando.</p></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>Se ainda não houver n8n em execução, rode cada linha abaixo no PowerShell A:</p><pre>$env:N8N_LISTEN_ADDRESS = '127.0.0.1'
+$env:N8N_HOST = 'localhost'
+$env:N8N_PORT = '5678'
+npx.cmd --yes n8n@2.47.7</pre><p>Na primeira execução, o npm pode baixar o n8n e as dependências. Aguarde a mensagem de que o editor está acessível. Não feche essa janela.</p></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>Abra o navegador e acesse <code>http://127.0.0.1:5678</code>. Entre no proprietário local se o n8n solicitar. Isso é o editor no seu computador, não é uma conta n8n Cloud.</p></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>Se o comando disser que a porta está ocupada, não mate nenhum processo. Veja se o editor já responde em <code>127.0.0.1:5678</code>. Se não abrir, anote a mensagem do terminal e peça ajuda.</p></div></div>
+  <div class="callout warn"><strong>Mantenha o terminal do n8n aberto</strong> enquanto testar. Fechar a janela interrompe o servidor e o workflow.</div>
+  <p class="small">A versão usada para o motor da simulação do projeto foi n8n Community 2.47.7. Ela ainda precisa ser confirmada na máquina final da Julia.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">05 · importar o fluxo integrado</div>
+  <h2>Passo 4 — importar o Webhook</h2>
+  <p>Importe a versão de integração em um workflow novo. Não sobreponha a simulação nem o fluxo manual.</p>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>No editor local do n8n, abra a lista de workflows e crie um workflow novo, ou use um workflow vazio. Dê um nome fácil de reconhecer, por exemplo <strong>TripMaster - tela local - teste Julia</strong>.</p></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>No menu de opções do workflow (ícone de três pontos, próximo ao título), escolha <strong>Import from File</strong> ou <strong>Import from file</strong>. Se a sua versão mostrar outro nome, procure a opção de importar um workflow JSON.</p></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>Na janela de arquivos, navegue até a pasta extraída e selecione:</p><pre>workflows\tripmaster-ai-webhook.n8n.json</pre><p>Confirme a importação. O canvas deve mostrar o workflow. Há <strong>45 nodes</strong>, incluindo um Webhook, 23 Code nodes, 10 HTTP Request nodes, um IF e notas visuais. Deixe o workflow <strong>inativo</strong> durante o primeiro teste.</p></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>Salve o workflow. Não importe agora <code>tripmaster-ai.n8n.json</code> para ligar a tela: esse é o fluxo manual. O Webhook integrado tem o nome <strong>TripMaster AI - tela via Webhook - 8 agentes</strong>.</p></div></div>
+  <div class="callout"><strong>Confirme antes de continuar:</strong> o primeiro node do canvas deve ser <strong>Receber pedido da tela</strong>, método <code>POST</code>, path <code>tripmaster-proposta</code>. Se o primeiro node for “Executar manualmente”, você importou o fluxo manual; remova-o do canvas da cópia de teste e importe o JSON Webhook em um workflow separado.</div>
+  <p class="small">As telas do n8n podem mudar entre versões. O nome dos nodes e os valores que precisam estar configurados continuam sendo os pontos de conferência.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">06 · configurar o ID do modelo</div>
+  <h2>Passo 5 — alinhar modelo e endpoint</h2>
+  <p>O workflow já está preparado para LM Studio local. Você só precisa conferir o identificador do modelo que anotou no Passo 2.</p>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>No canvas, clique no node Code chamado <strong>Configurar viagem</strong>. Localize o campo <code>modelo</code> dentro do objeto <code>config</code>.</p></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>Troque somente o valor do modelo. Exemplo: se a API retornou <code>meu-modelo-id</code>, deixe a linha assim:</p><pre>"modelo": "meu-modelo-id",</pre><p>Não mantenha o exemplo abaixo se o seu ID for diferente:</p><pre>"modelo": "qwen3-1.7b",</pre></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>Preserve a URL local como:</p><pre>"baseUrl": "http://127.0.0.1:1234/v1",</pre><p>Não acrescente <code>/models</code> nem <code>/chat/completions</code> nesse valor. O workflow acrescenta os caminhos aos nodes correspondentes.</p></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>Salve o node e o workflow. Não habilite retry automático nem altere os limites do fluxo para tentar contornar uma falha.</p></div></div>
+  <div class="grid"><div class="card"><span class="label">Node Webhook</span><p><strong>Receber pedido da tela</strong><br>POST · <code>tripmaster-proposta</code><br>Response: <em>When Last Node Finishes</em><br>Response Data: <em>First Entry JSON</em></p></div><div class="card"><span class="label">Node de entrada</span><p><strong>Configurar viagem</strong><br>Lê o texto de <code>body.briefing</code>.<br>Modelo e URL ficam definidos no workflow.</p></div></div>
+  <p>Essa configuração faz a interface enviar somente o briefing; ela não escolhe modelos, URLs nem parâmetros do n8n. O webhook retorna a saída JSON do último node executado.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">07 · iniciar o servidor da tela</div>
+  <h2>Passo 6 — abrir o chat local</h2>
+  <p>O proxy local resolve a comunicação entre origens do navegador e n8n. Ele aceita conexões locais, valida a origem e encaminha o briefing. Não exponha essa tela para a internet.</p>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>Com o n8n ativo no PowerShell A e o LM Studio ligado, deixe o workflow de teste aberto na aba do editor.</p></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>No Webhook, selecione <strong>Test URL</strong> e clique em <strong>Listen for Test Event</strong> (ou <strong>Execute workflow</strong>, conforme o editor). O node deve indicar que está esperando uma chamada de teste.</p></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>Abra o PowerShell B. Entre na pasta extraída e execute o servidor da interface. Se a pasta foi extraída diretamente em Downloads:</p><pre>Set-Location "$HOME\Downloads\TripMaster-para-Julia-2026-11-26-v03"
+node mockups/servidor-tripmaster.mjs</pre><p>Se você escolheu outro local, substitua o caminho do <code>Set-Location</code> pelo caminho da sua pasta.</p></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>O terminal deve mostrar <code>TripMaster: http://127.0.0.1:8788/ (webhook de teste)</code>. Mantenha o PowerShell B aberto.</p></div></div>
+  <div class="step"><span class="num">5</span><div class="step-body"><p>No navegador, abra exatamente <code>http://127.0.0.1:8788</code>. Use <code>127.0.0.1</code>; não troque por <code>localhost</code>, <code>file://</code> ou um link publicado.</p></div></div>
+  <div class="callout warn"><strong>Uma tentativa por escuta de teste.</strong> Antes de cada novo envio na Test URL, volte ao n8n e clique novamente em <strong>Listen for Test Event</strong>. A URL de teste depende do listener aberto no editor.</div>
+  <p class="small">Se o terminal do proxy mostrar erro de endpoint ou origin, feche-o com Ctrl+C, confirme o endereço do navegador e confira que o Webhook está esperando uma chamada.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">08 · conferir a ligação entre os componentes</div>
+  <h2>O caminho completo, em uma sequência</h2>
+  <p>A tela não chama o modelo diretamente. O proxy local encaminha o pedido ao Webhook do n8n; o workflow chama o LM Studio e devolve o resultado pelo mesmo caminho.</p>
+  <div class="grid"><div class="card"><span class="label">Pedido</span><p><strong>1. Tela</strong> <code>http://127.0.0.1:8788</code><br>Ao clicar Enviar, o navegador faz <code>POST /api/proposta</code> para o proxy local.</p></div><div class="card"><span class="label">Encaminhamento</span><p><strong>2. Proxy Node.js</strong> <code>127.0.0.1:8788</code><br>Encaminha <code>{ "briefing": "..." }</code> para o Webhook de teste do n8n.</p></div><div class="card"><span class="label">Workflow</span><p><strong>3. n8n Webhook</strong><br><code>http://127.0.0.1:5678/webhook-test/tripmaster-proposta</code><br>Recebe o pedido e executa as etapas do fluxo.</p></div><div class="card"><span class="label">Modelo e resposta</span><p><strong>4. LM Studio</strong> <code>http://127.0.0.1:1234/v1</code><br>O n8n chama o modelo. No fim, o JSON retorna pelo Webhook e pelo proxy para a tela.</p></div></div>
+  <h3>Faça a conexão nesta ordem</h3>
+  <ol><li>Abra o LM Studio, carregue um modelo de chat e inicie o servidor local na porta <code>1234</code>.</li><li>Inicie o n8n Community na porta <code>5678</code> e abra o workflow <strong>TripMaster AI - tela via Webhook - 8 agentes</strong>.</li><li>No node <strong>Configurar viagem</strong>, configure o ID exato do modelo servido pelo LM Studio e salve.</li><li>No Webhook <strong>Receber pedido da tela</strong>, selecione Test URL e clique <strong>Listen for Test Event</strong>.</li><li>No PowerShell B, dentro da pasta extraída, execute <code>node mockups/servidor-tripmaster.mjs</code>. Confirme que aparece <code>TripMaster: http://127.0.0.1:8788/ (webhook de teste)</code>.</li><li>Abra <code>http://127.0.0.1:8788</code> e envie um briefing fictício uma vez. Acompanhe o evento e os nodes no n8n.</li></ol>
+  <div class="callout warn"><strong>A URL de teste só responde enquanto o n8n está escutando.</strong> Antes de cada envio, reative <strong>Listen for Test Event</strong>. A mensagem de conclusão e a proposta só aparecem na tela quando o workflow devolve o JSON final; as respostas internas dos agentes não são mostradas individualmente.</div>
+</section>
+
+<section class="page">
+  <div class="kicker">09 · testar o caminho feliz</div>
+  <h2>Passo 7 — enviar um pedido fictício</h2>
+  <p>Faça uma execução de cada vez. O caminho completo usa até nove chamadas sequenciais ao modelo. Em um computador modesto, pode demorar; não clique em Enviar de novo enquanto estiver aguardando.</p>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>Na tela TripMaster, clique no campo de mensagem e cole um exemplo fictício completo. Você pode usar este:</p><pre>Quero viajar saindo de Recife-PE para João Pessoa-PB de 10 a 14 de julho de 2027, durante 5 dias e 4 noites. Somos 2 adultos e 1 criança de 8 anos, em 1 quarto familiar. Vamos de carro próprio. Temos R$ 8.000 de orçamento TOTAL para todo o grupo, incluindo transporte, hospedagem, alimentação e passeios. Preferimos praias, cultura local e hospedagem simples. Não temos restrições alimentares nem de mobilidade. Use estimativas educacionais identificadas, sem cotações ao vivo.</pre></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>Clique no botão de seta <strong>Enviar</strong> uma vez. A tela deve mostrar o pedido, o estado de espera e o selo <strong>Aguardando n8n</strong>.</p></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>No editor n8n, confirme que o Webhook recebeu o evento. Observe os nodes e aguarde a execução terminar. Cada chamada de especialista passa por um node HTTP Request.</p></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>Quando terminar, confirme que a tela mostra título, resumo, total calculado e detalhes/pendências. No n8n, abra o resultado final e confira que existem nove interações de oito papéis (o Orquestrador participa duas vezes).</p></div></div>
+  <table><tr><th>Resultado possível</th><th>Como interpretar</th></tr><tr><td><code>dentro_do_orcamento_estimado</code></td><td>Conta estimada abaixo do teto; os preços não foram verificados.</td></tr><tr><td><code>revisao_necessaria</code></td><td>Há conflitos ou pontos para revisão humana.</td></tr><tr><td><code>fora_do_orcamento</code></td><td>O total estimado ultrapassa o teto informado.</td></tr></table>
+  <div class="callout"><strong>Não espere um total específico.</strong> O modelo escolhido pode sugerir estimativas diferentes. Não trate o total didático R$ 4.180 da simulação fixa como resultado da IA.</div>
+</section>
+
+<section class="page">
+  <div class="kicker">09 · testar proteções e limites</div>
+  <h2>Passo 8 — dados ausentes e orçamento</h2>
+  <p>Esses testes confirmam se o workflow se comporta com pedidos que não estão prontos para uma proposta. Volte ao n8n antes de cada envio e abra de novo <strong>Listen for Test Event</strong>.</p>
+  <h3>Teste A — origem ou período em falta</h3>
+  <ol><li>Envie um briefing fictício sem informar a origem nem o período. Exemplo: “Quero fazer uma viagem para descansar com dois adultos e orçamento total de R$ 2.000. Sugira um destino.”</li><li>O resultado esperado é <code>dados_incompletos</code>, com uma lista de campos pendentes.</li><li>Confirme que os outros especialistas não foram executados: somente a etapa Perfil deve ter sido chamada.</li><li>Confira que a página não apresenta esse resultado como uma proposta concluída.</li></ol>
+  <h3>Teste B — teto abaixo da estimativa</h3>
+  <ol><li>Envie um pedido fictício completo, mas com teto muito baixo (por exemplo, R$ 100,00 para cinco dias, três viajantes e hospedagem).</li><li>O fluxo deve concluir as etapas e sinalizar que está fora do orçamento, ou solicitar revisão se houver conflitos.</li><li>Confira que o status e a comparação de valores são calculados pelo código. A IA não pode aprovar um total acima do teto.</li></ol>
+  <h3>Registrar cada execução</h3>
+  <ul><li>Versão do n8n e sistema operacional.</li><li>Nome, quantização e ID do modelo; confirme se estava carregado.</li><li>RAM disponível, contexto definido e tempo total.</li><li>Status final, quantidade de chamadas, primeiro node com erro e mensagem.</li><li>Uma captura do canvas/execução, sem dados pessoais ou chaves.</li></ul>
+  <div class="callout warn"><strong>Interrompa no primeiro erro.</strong> Não altere várias opções nem repita chamadas indefinidamente para esconder a falha. Guarde o primeiro node vermelho e a mensagem.</div>
+</section>
+
+<section class="page">
+  <div class="kicker">10 · resolver problemas</div>
+  <h2>Passo 9 — interpretar falhas comuns</h2>
+  <table><tr><th>O que aparece</th><th>O que conferir primeiro</th><th>Próxima ação</th></tr>
+    <tr><td>Página não abre em 8788</td><td>PowerShell B ainda está executando o servidor?</td><td>Confirme a mensagem do terminal. Inicie <code>node mockups/servidor-tripmaster.mjs</code> na pasta extraída.</td></tr>
+    <tr><td>n8n não recebe evento</td><td>O Webhook está em Test URL e escutando?</td><td>Clique Listen for Test Event e tente uma vez.</td></tr>
+    <tr><td>Webhook não está registrado</td><td>URL de teste sem listener ou URL de produção com workflow inativo.</td><td>Use a Test URL enquanto o editor está ouvindo; produção exige workflow ativo.</td></tr>
+    <tr><td>HTTP 502 na tela</td><td>n8n na porta 5678 parou ou webhook falhou?</td><td>Leia o erro no PowerShell B e abra a execução no n8n.</td></tr>
+    <tr><td>Falha em Verificar LM Studio</td><td>Servidor não iniciou, modelo incorreto ou endpoint indisponível.</td><td>Teste <code>Invoke-RestMethod http://127.0.0.1:1234/v1/models</code>; ajuste o ID no node Configurar viagem.</td></tr>
+    <tr><td>O modelo não foi encontrado</td><td>O texto em <code>modelo</code> não corresponde ao ID da API.</td><td>Copie o ID exato. A lista também pode mostrar modelo não carregado.</td></tr>
+    <tr><td>JSON inválido, truncado ou timeout</td><td>Modelo, memória, modo thinking, limite de saída, node HTTP vermelho.</td><td>Anote modelo, contexto, tempo e primeiro erro. Não aumente limites sem revisar.</td></tr>
+    <tr><td>HTTP 403 no proxy</td><td>Endereço usado no navegador não é o host local esperado.</td><td>Abra exatamente <code>http://127.0.0.1:8788</code>.</td></tr>
+    <tr><td>n8n Cloud não acessa modelo</td><td>127.0.0.1 é relativo à máquina que executa n8n.</td><td>Use n8n e LM Studio na mesma máquina; não exponha o LM Studio na rede.</td></tr>
+  </table>
+  <p>Para pedir ajuda, envie a versão do n8n, modelo/quantização, ID do modelo, node, mensagem e tempo decorrido. Use briefing fictício. Nunca envie chaves, tokens, capturas com credenciais ou dados pessoais.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">11 · URL de produção local</div>
+  <h2>Passo 10 — sair do modo de teste</h2>
+  <p>Fique na Test URL enquanto valida. Só troque para a Production URL depois que os pedidos completos e incompletos funcionarem e alguém revisar o resultado.</p>
+  <div class="step"><span class="num">1</span><div class="step-body"><p>No editor n8n, salve e ative o workflow pelo controle <strong>Active</strong>/<strong>Activate</strong> do editor. Não use um link público ou hospedagem externa para este protótipo local.</p></div></div>
+  <div class="step"><span class="num">2</span><div class="step-body"><p>Abra o node Webhook, selecione <strong>Production URL</strong> e confira que a rota termina em:</p><pre>/webhook/tripmaster-proposta</pre><p>A URL local completa deve começar por <code>http://127.0.0.1:5678</code>.</p></div></div>
+  <div class="step"><span class="num">3</span><div class="step-body"><p>Encerre o servidor da tela no PowerShell B com <code>Ctrl+C</code>. Na mesma pasta, informe ao servidor da tela que deve usar a URL de produção:</p><pre>$env:TRIPMASTER_N8N_WEBHOOK_URL = 'http://127.0.0.1:5678/webhook/tripmaster-proposta'
+node mockups/servidor-tripmaster.mjs</pre></div></div>
+  <div class="step"><span class="num">4</span><div class="step-body"><p>Confirme que o terminal informa “webhook de producao”. Abra <code>http://127.0.0.1:8788</code> e faça um novo pedido fictício. Confira a aba **Executions** no n8n.</p></div></div>
+  <div class="step"><span class="num">5</span><div class="step-body"><p>Para voltar ao teste, encerre o servidor e remova a variável somente nessa janela do PowerShell:</p><pre>Remove-Item Env:TRIPMASTER_N8N_WEBHOOK_URL
+node mockups/servidor-tripmaster.mjs</pre></div></div>
+  <div class="callout error"><strong>A Production URL local não é um endereço para enviar a alguém remotamente.</strong> Ela só funciona em um computador que alcance esse n8n. O workflow JSON é o arquivo transferível; o link localhost é local. A documentação n8n diferencia Test URL e Production URL e exige que o workflow esteja ativo para produção [3].</div>
+  <p class="small">Para encerrar tudo: pare o proxy (Ctrl+C), pare o n8n (Ctrl+C) e desligue o servidor do LM Studio. A desativação do workflow é opcional se o computador permanecer privado; não publique o endpoint.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">12 · evidências e fechamento</div>
+  <h2>Passo 11 — fechar a validação técnica</h2>
+  <p>Depois dos testes, consolide o que aconteceu no computador da Julia. A versão atual só registra que os testes de estrutura e de contrato passaram localmente; a validação real ainda precisa destas evidências:</p>
+  <ul class="checklist"><li>Importação do workflow Webhook sem nodes ausentes ou conexões inválidas.</li><li>Execução completa pela tela, com nove interações sequenciais e resposta apresentada.</li><li>Execução de dados incompletos com status <code>dados_incompletos</code>.</li><li>Execução com teto abaixo da estimativa mostrando status de excedente ou revisão.</li><li>Registro do modelo, quantização, ID, contexto, memória e duração.</li><li>Revisão humana de coerência do roteiro, custos e avisos; não basta o n8n ficar verde.</li><li>Capturas do canvas, da execução e do resultado sem dados pessoais.</li><li>Ensaio na máquina que será usada na apresentação.</li></ul>
+  <div class="callout warn"><strong>Não declare os oito agentes aprovados</strong> só porque uma resposta HTTP chegou. A equipe ainda deve avaliar semântica, latência e memória. O resultado é didático; não confirma preços, disponibilidade, reserva ou compra.</div>
+  <h3>Provedor Google/Gemini</h3>
+  <p>O teste de API Google/Gemini iniciado por Arthur ainda está pendente. Até a equipe decidir e validar endpoint, formato, autenticação segura, limites e custo, use o caminho local LM Studio previsto neste pacote. Nunca cole a chave no chat, no HTML ou em um repositório.</p>
+  <h3>Divergência do requisito acadêmico</h3>
+  <p>O material do curso cita AutoGen, enquanto a orientação e o projeto atual usam n8n + LM Studio. Confirme com o professor qual abordagem deve ser apresentada. Não diga que essa divergência está resolvida até haver confirmação.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">13 · envio à equipe e professor</div>
+  <h2>Passo 12 — preparar a entrega final</h2>
+  <h3>Enviar o projeto para a Julia</h3>
+  <ol><li>Envie o arquivo ZIP v03 e este PDF juntos.</li><li>Explique que ela deve seguir os Passos 1–9 primeiro, usando o modelo que já tem instalado.</li><li>Peça que envie de volta o registro de versão/modelo, capturas e erros; não peça credenciais.</li><li>Depois da revisão, concordem qual computador e qual provedor serão usados na apresentação.</li></ol>
+  <h3>Preparar a documentação no GitHub</h3>
+  <ol><li>O repositório reservado é <strong>Arthurzinho943/TripMaster-AI</strong>. Ele está privado e vazio neste momento.</li><li>Quando Arthur autorizar a publicação, entre no repositório pelo navegador, confirme que está na conta certa e envie apenas a documentação, o workflow exportado e os artefatos aprovados. Não envie <code>.env</code>, chaves, tokens, histórico com dados pessoais nem diretórios temporários.</li><li>Para a Julia acessar um repositório privado, o proprietário precisa adicioná-la em <strong>Settings → Collaborators</strong>; ela precisa aceitar o convite. O ZIP pode ser compartilhado sem mudar a visibilidade do repositório.</li><li>Depois da publicação, copie o link do arquivo/documento e confira em uma janela sem sessão que o acesso corresponde à privacidade esperada.</li></ol>
+  <div class="callout"><strong>Link do fluxo n8n:</strong> não existe um link público persistente para o n8n local. Compartilhe o arquivo <code>tripmaster-ai-webhook.n8n.json</code> do ZIP para a Julia importar. Um endereço <code>127.0.0.1</code> só aponta para o computador que o abriu.</div>
+  <h3>Checklist para a apresentação final</h3>
+  <ul class="checklist"><li>Fluxo correto importado, versionado e ensaiado.</li><li>Modelo e serviço conferidos na máquina da apresentação.</li><li>Resultado e limitações explicados com evidências reais.</li><li>Papéis da equipe e contribuições descritos corretamente.</li><li>Divergência AutoGen confirmada com o professor.</li><li>Documentação final colocada no repositório privado após autorização de Arthur.</li></ul>
+  <p class="tiny">Este guia descreve uma configuração local em n8n Community 2.47.7 e LM Studio na porta 1234. A interface do software pode variar; registre a versão usada e atualize o guia após a execução real.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">Referências oficiais</div>
+  <h2>Documentação consultada</h2>
+  <p>Use estas páginas oficiais para conferir os rótulos do software caso a interface tenha mudado desde a edição deste guia.</p>
+  <ol>
+    <li><strong>LM Studio — servidor local:</strong><br><a href="https://lmstudio.ai/docs/developer/core/server">https://lmstudio.ai/docs/developer/core/server</a><br><span class="small">Iniciar o servidor no painel Developer.</span></li>
+    <li><strong>LM Studio — endpoints compatíveis com OpenAI:</strong><br><a href="https://lmstudio.ai/docs/developer/openai-compat">https://lmstudio.ai/docs/developer/openai-compat</a><br><span class="small">Base URL localhost:1234/v1 e endpoint de modelos.</span></li>
+    <li><strong>n8n — Webhook:</strong><br><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/</a><br><span class="small">Test URL, Production URL, resposta do último node e JSON.</span></li>
+    <li><strong>n8n — importação e exportação:</strong><br><a href="https://docs.n8n.io/workflows/export-import/">https://docs.n8n.io/workflows/export-import/</a></li>
+    <li><strong>n8n — instalação por npm:</strong><br><a href="https://docs.n8n.io/hosting/installation/npm/">https://docs.n8n.io/hosting/installation/npm/</a></li>
+  </ol>
+  <div class="cover-bottom"><span class="label">Estado desta edição</span><p>Documento escrito para orientar a Julia do início da importação à preparação da entrega. Os passos de testes reais, análise final e publicação no GitHub são tarefas futuras e estão identificados como tal; não representam validação concluída.</p></div>
+</section>
+</body>
+</html>

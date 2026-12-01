@@ -1,0 +1,118 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import { root, calculateBudget, acceptResponse, schemas } from './gerar-workflow.mjs';
+
+const config = {
+  modelo: 'qwen3-1.7b', baseUrl: 'http://127.0.0.1:1234/v1', tetoReais: '8000.00', reservaPercentual: 10,
+  transporte: [{ descricao: 'Combustivel, pedagios e deslocamentos do grupo', valorReais: '350.00', quantidade: 1 }],
+  hospedagem: [{ descricao: 'Diaria de quarto familiar', valorReais: '450.00', quantidade: 4 }],
+  experiencias: [{ categoria: 'passeio', descricao: 'Passeio por pessoa', valorReais: '150.00', quantidade: 3 }, { categoria: 'alimentacao', descricao: 'Alimentacao pessoa por dia', valorReais: '80.00', quantidade: 15 }],
+};
+
+function configure(c) {
+  function cents(value) {
+    // Entrada em reais, como "80.50" ou "80,50". Nao aceite milhares nem terceira casa decimal.
+    const text = String(value).trim().replace(',', '.');
+    if (!/^\d+(?:\.\d{1,2})?$/.test(text)) throw new Error('Valor em reais invalido. Use 8000.00 ou 8000,00, sem separador de milhar.');
+    const [whole, fraction = ''] = text.split('.');
+    // Separa reais e centavos como texto: evita erros de ponto flutuante, como 0.29 *100.
+    const result = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    if (!Number.isSafeInteger(result) || result < 0 || result > 100000000) throw new Error('Valor fora do intervalo seguro.');
+    return result;
+  }
+  if (!/^http:\/\/127\.0\.0\.1:1234\/v1$/.test(c.baseUrl)) throw new Error('Use LM Studio local porta1234.');
+  if (typeof c.modelo !== 'string' || !c.modelo.trim()) throw new Error('ID do modelo ausente.');
+  if (!Number.isInteger(c.reservaPercentual) || c.reservaPercentual < 0 || c.reservaPercentual > 30) throw new Error('Reserva deve ser inteiro de 0 a 30.');
+  const state = { config: { modelo: c.modelo, baseUrl: c.baseUrl, reservaPercentual: c.reservaPercentual }, perfil: { orcamento_centavos: cents(c.tetoReais) }, chamadas: 0, interacoes: [], alertas: [] };
+  if (state.perfil.orcamento_centavos <= 0) throw new Error('Teto deve ser positivo.');
+  for (const role of ['transporte', 'hospedagem', 'experiencias']) {
+    // Converte cada preco unitario uma unica vez; quantidade fica separada para a soma no proximo no.
+    if (!Array.isArray(c[role]) || !c[role].length || c[role].length > 10) throw new Error('Informe de 1 a 10 itens por categoria.');
+    state[role] = { itens: c[role].map(item => {
+      if (typeof item.descricao !== 'string' || !item.descricao.trim()) throw new Error('Descricao ausente.');
+      if (!Number.isSafeInteger(item.quantidade) || item.quantidade < 1 || item.quantidade > 10000) throw new Error('Quantidade deve ser inteira positiva.');
+      return { descricao: item.descricao, valor_unitario_centavos: cents(item.valorReais), quantidade: item.quantidade, ...(role === 'experiencias' ? { categoria: item.categoria === 'alimentacao' ? 'alimentacao' : 'passeio' } : {}) };
+    }) };
+  }
+  return state;
+}
+
+function prepare(state, prompt, schema) {
+  const b = state.orcamentoCalculado;
+  // As contas continuam em centavos. Esta funcao apenas FORMATA para leitura em reais.
+  const brl = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value / 100);
+  const display = { moeda: 'BRL', natureza: 'Estimativas didaticas nao verificadas; nenhuma consulta ou reserva.', teto: brl(b.teto_centavos), subtotal: brl(b.subtotal_centavos), reserva: brl(b.reserva_centavos), reserva_percentual: b.reserva_percentual, total: brl(b.total_centavos), saldo: brl(b.saldo_centavos), excedente: brl(b.excedente_centavos), dentro_orcamento: b.dentro_orcamento, itens: b.itens.map(x => ({ categoria: x.categoria, descricao: x.descricao, quantidade: x.quantidade, valor_unitario: brl(x.valor_unitario_centavos), subtotal: brl(x.subtotal_centavos) })) };
+  state.valores_formatados = display;
+  state.chamadas = 1;
+  state._inicioChamada = Date.now();
+  // A IA recebe cifras ja formatadas. Nao precisa converter centavos: isso evita erro de100vezes.
+  state._request = { model: state.config.modelo, messages: [{ role: 'system', content: prompt }, { role: 'user', content: 'Analise APENAS estes valores BRL ja formatados. Nao converta centavos nem refaca contas. O status dentro_orcamento e autoritativo.\n' + JSON.stringify(display) + '\n/no_think' }], temperature: 0.3, top_p: 0.8, max_tokens: 500, stream: false, response_format: { type: 'json_schema', json_schema: { name: 'financeiro', strict: true, schema } } };
+  return state;
+}
+
+function result(state) {
+  const b = state.orcamentoCalculado;
+  // O status vem da comparacao em codigo, independentemente do parecer escrito pela IA.
+  return { status: b.dentro_orcamento ? 'dentro_do_orcamento_estimado' : 'fora_do_orcamento', aviso: 'ESTIMATIVAS DIDATICAS NAO VERIFICADAS. Nenhuma pesquisa de precos, compra ou reserva.', valores_brl: state.valores_formatados, custos_centavos: b, parecer_ia: state.financeiro, alertas: state.alertas, interacoes: state.interacoes, autoridade: 'Totais e status calculados em codigo. Texto da IA exige revisao humana e nao altera esses valores.' };
+}
+
+const promptText = fs.readFileSync(path.join(root, 'prompts/06-financeiro.md'), 'utf8').match(/```text\r?\n([\s\S]*?)```/)[1].trim();
+const prompt = promptText + '\nSeu nome e Einstein.\nNesta demonstracao isolada, voce recebe valores_formatados em REAIS BRL, ja calculados pelo codigo. Use literalmente essas cifras formatadas se citar valores. Nao divida ou multiplique por100. Nao confunda R$4.180,00 com R$418.000,00. dentro_orcamento vem do codigo; se false, explique que excede o teto. Nao reescreva totais no JSON; apenas analise, economia_sugerida e alertas.';
+const nodes = [];
+const add = (name, type, version, parameters) => { const i = nodes.length; nodes.push({ id: 'fin-' + (i + 1), name, type: 'n8n-nodes-base.' + type, typeVersion: version, position: [Math.min(i, 3) * 300, i > 3 ? 300 : 0], parameters }); };
+const code = (name, jsCode) => add(name, 'code', 2, { mode: 'runOnceForAllItems', jsCode });
+add('Executar Financeiro', 'manualTrigger', 1, {});
+code('Configurar Financeiro', '// Edite tetoReais para 8000.00 ou 4000.00. Todos os custos abaixo estao em REAIS.\nconst config = ' + JSON.stringify(config, null, 2) + ';\nreturn [{json: (' + configure.toString() + ')(config)}];');
+code('Calcular custos centavos', 'return [{json: (' + calculateBudget.toString() + ')($input.first().json)}];');
+code('Preparar Financeiro BRL', 'return [{json: (' + prepare.toString() + ')($input.first().json,' + JSON.stringify(prompt) + ',' + JSON.stringify(schemas.financeiro) + ')}];');
+add('Financeiro - LM Studio', 'httpRequest', 4.2, { method: 'POST', url: '={{ $json.config.baseUrl + "/chat/completions" }}', sendBody: true, contentType: 'json', specifyBody: 'json', jsonBody: '={{ JSON.stringify($json._request) }}', options: { timeout: 180000, response: { response: { responseFormat: 'json', neverError: false } } } });
+nodes.at(-1).retryOnFail = false;
+nodes.at(-1).position = [900, 300];
+code('Validar resposta Financeiro', 'return [{json: (' + acceptResponse.toString() + ')($("Preparar Financeiro BRL").first().json,$input.first().json,"financeiro",null,' + JSON.stringify(schemas.financeiro) + ')}];');
+nodes.at(-1).position = [600, 300];
+code('Resultado Financeiro', 'return [{json: (' + result.toString() + ')($input.first().json)}];');
+nodes.at(-1).position = [300, 300];
+const lessons = [
+  'Clique para iniciar uma execucao manual. Este fluxo testa somente o agente Financeiro, usando uma viagem didatica.',
+  'EDITE AQUI: tetoReais, custos unitarios e quantidades. Use 8000.00 ou 8000,00, sem ponto de milhar. Cada valorReais e unitario; hospedagem450x4noites, alimentacao80x15pessoa-dias. O codigo converte em centavos e rejeita dados invalidos.',
+  'Multiplica preco unitario pela quantidade e soma em centavos inteiros. Acrescenta reserva10% e compara total com teto. Esta conta e a autoridade; a IA nao aprova nem altera os totais.',
+  'Formata os valores calculados como R$4.180,00 para a IA ler. Prepara personalidade e tarefa do Financeiro, esquema de resposta JSON e /no_think. Mantem centavos originais para conferir depois.',
+  'Envia UMA chamada POST ao LM Studio local http://127.0.0.1:1234/v1/chat/completions, modelo qwen3-1.7b. O corpo contem mensagens system/user e JSON Schema. Aguarda no maximo180s, sem retry. Sem API paga, consulta de precos ou reservas. Modelo deve estar carregado e servidor ligado.',
+  'Le a resposta da IA. Aceita somente JSON com analise, economia_sugerida e alertas. Resposta cortada, JSON errado ou thinking nao vazio interrompem o fluxo; nao vira sucesso falso. Registra a interacao como evidencia.',
+  'Veja a saida JSON deste no: status calculado, valores_brl para ler, custos_centavos para conferir e parecer_ia separado. Teto8000: total4180 dentro. Teto4000: excedente180 e status fora_do_orcamento. Tudo e estimativa didatica nao verificada.',
+];
+for(let i=0;i<nodes.length;i++) {
+  const node=nodes[i];
+  node.notes=lessons[i];node.notesInFlow=true;
+  if(node.type.endsWith('.code')) node.parameters.jsCode='// ETAPA '+(i+1)+' - '+node.name+'\n// '+lessons[i]+'\n// Entrada: dados do no anterior. Saida: um item JSON para a proxima etapa.\n\n'+node.parameters.jsCode;
+}
+// Numeracao facilita apresentar a sequencia; atualize tambem a referencia entre os Code nodes.
+const renamed=new Map(nodes.map((n,i)=>[n.name,String(i+1).padStart(2,'0')+' - '+n.name]));
+for(const node of nodes){if(node.type.endsWith('.code'))node.parameters.jsCode=node.parameters.jsCode.replace('$("Preparar Financeiro BRL")','$("04 - Preparar Financeiro BRL")');node.name=renamed.get(node.name);}
+const connections = {};
+for (let i = 0; i < nodes.length - 1; i++) connections[nodes[i].name] = { main: [[{ node: nodes[i + 1].name, type: 'main', index: 0 }]] };
+const note=(name,content,position,width,height)=>nodes.push({id:'fin-nota-'+name,name,type:'n8n-nodes-base.stickyNote',typeVersion:1,position,parameters:{content,width,height}});
+note('Leia primeiro','## Einstein - Financeiro do Arthur\nRecebe custos didaticos de uma viagem, calcula o total EM CODIGO e pede a IA uma analise curta. Nao consulta precos nem faz reservas.\n\nAinda nao ha caixa de conversa. Teste via **Execute workflow**: entrada no **02**, saida no **07**.\n\n**Leia os nos numerados01a07 e suas notas.** A primeira linha vai da esquerda para a direita; a segunda retorna da direita para a esquerda. A conta oficial e o status sao do codigo. O texto da IA sempre precisa de revisao.',[0,-330],1250,220);
+note('Como alterar e testar','## Teste1: orcamento8000\nAbra **02 - Configurar Financeiro**. Edite apenas o objetoconfig no inicio. Use `tetoReais: "8000.00"`. Execute.\n\nCustos de exemplo: transporte350 + hospedagem450x4 + passeio150x3 + alimentacao80x15 =3800. Reserva10%=380. **Total4180**, dentro do teto.\n\n## Teste2: orcamento4000\nMude somente tetoReais para"4000.00" e execute novamente. Total continua4180; excedente180. Status esperado:`fora_do_orcamento`.\n\nUse REAIS sem separador de milhar; o codigo converte. Quantidade e um numero inteiro.',[0,650],610,400);
+note('Como ler a resposta','## Preparacao e conferencias\nLM Studio deve estar aberto com modelo carregado e servidor local ligado na porta1234. O ID no objetoconfig deve coincidir com o ID do modelo.\n\nNo **07 - Resultado Financeiro**, abra JSON: `valores_brl` mostra reais prontos; `custos_centavos` e a conta original; `parecer_ia` traz analise,economia_sugerida,alertas.\n\n**A IA nao altera a conta.** Se falar cifra diferente, o texto esta errado e deve ser corrigido. Vermelho nos nos05ou06 pode indicar servidor/modelo desligado, timeout ou JSON invalido. Nao interprete erro como funcionamento.\n\nEstimativas educacionais; nada foi reservado/comprado.',[650,650],610,400);
+const workflow = { name: 'TripMaster - Einstein (Financeiro do Arthur)', nodes, connections, active: false, settings: { executionOrder: 'v1', executionTimeout: 300, saveExecutionProgress: true }, pinData: {}, tags: [] };
+const destination = path.join(root, 'workflows/tripmaster-financeiro.n8n.json');
+fs.writeFileSync(destination, JSON.stringify(workflow, null, 2) + '\n', 'utf8');
+
+// Smoke tecnico sem rede/modelo: Code exportados e contratos reais, fixture didatica.
+for (const n of nodes.filter(n => n.type.endsWith('.code'))) new vm.Script('(function(){' + n.parameters.jsCode + '})()');
+for (const limit of ['8000.00', '4000.00']) {
+  let state = calculateBudget(configure({ ...config, tetoReais: limit }));
+  assert.equal(state.orcamentoCalculado.total_centavos, 418000);
+  state = prepare(state, prompt, schemas.financeiro);
+  assert.match(state.valores_formatados.total, /4\.180,00/);
+  assert.ok(!state._request.messages[1].content.includes('418000'));
+  const mock = { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ analise: 'Estimativas calculadas pelo codigo.', economia_sugerida: 'Comparar hospedagem.', alertas: [] }) } }] };
+  state = acceptResponse(state, mock, 'financeiro', null, schemas.financeiro);
+  assert.equal(result(state).status, limit === '8000.00' ? 'dentro_do_orcamento_estimado' : 'fora_do_orcamento');
+}
+assert.equal(configure({ ...config, tetoReais: '0.29' }).perfil.orcamento_centavos, 29);
+for (const invalid of ['8.000,00', '1.005', '-1', 'NaN']) assert.throws(() => configure({ ...config, tetoReais: invalid }));
+console.log('Financeiro importavel: ' + destination + ';7nos operacionais +3notas,1chamada. Smoke PASS: totais4180, limites8000/4000, BRL formatado, conversao29centavos e entradas invalidas. Nenhuma inferencia executada.');

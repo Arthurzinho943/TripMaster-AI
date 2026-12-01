@@ -1,0 +1,16 @@
+{
+  "data_utc": "2026-11-25T22:46:50.376Z",
+  "tipo": "Motor n8n real; respostas fixas simuladas; sem inferência",
+  "n8n": "2.47.7",
+  "workflow_id": "2747a630c81bdb53",
+  "workflow_nome": "TripMaster v02 - TESTE SIMULADO 25-11 - 2747a6",
+  "source_sha256": "72ba0b09d0d3b86474fcb4f3a62a841423c88e849520b40aab551885b736bdd9",
+  "status": "success",
+  "nos_executados": 34,
+  "duracao_processo_ms": 22469,
+  "chamadas_llm_reais": 0,
+  "etapas_simuladas": 9,
+  "total_centavos": 418000,
+  "dados_proposta_preservados": true,
+  "ultimo_no": "Proposta final e evidencias"
+}

@@ -1,0 +1,6 @@
+﻿Oi, Julia! Estou te enviando a v03 do TripMaster AI. Ela inclui a interface local funcional, um servidor proxy para falar com o n8n e um workflow separado com Webhook. O fluxo manual e a simulacao sem IA tambem continuam no pacote.
+
+Comece pelo LEIA-PRIMEIRO.md e siga o passo a passo completo em docs/Guia-Passo-a-Passo-TripMaster-Julia-v03.pdf. O guia de conexao em Markdown tambem esta em docs/GUIA-CONEXAO-TELA-N8N-LMSTUDIO.md. Primeiro importe workflows/tripmaster-ai-webhook.n8n.json, ajuste o ID do modelo carregado no LM Studio e teste com a URL de teste do Webhook. Use somente briefing ficticio.
+
+O codigo da interface e os contratos passaram em validacoes locais; a resposta do n8n foi simulada nesses testes. Ainda falta confirmar a importacao do Webhook no seu editor e rodar as nove chamadas reais com o modelo da sua maquina. Se falhar, me mande versao do n8n, modelo/quantizacao, ID, primeiro node vermelho, mensagem e duracao. Nao envie chaves nem dados pessoais.
+

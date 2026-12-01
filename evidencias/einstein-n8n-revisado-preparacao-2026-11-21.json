@@ -1,0 +1,11 @@
+{
+  "story": "TM-001 AC-05/AC-06",
+  "criado_em": "2026-11-21T20:54:51.921Z",
+  "workflow_id": "f8866fc3f68d7d1b",
+  "workflow_name": "TripMaster TESTES Einstein REVISADO 2026-11-21",
+  "active": false,
+  "teto_reais": "4000.00",
+  "workflow_revisado_sha256": "481aa1cb7e394ebdd86b597da5282706c8be2de761a8da24116f76b3c425ebfa",
+  "copia_sha256": "be3769c9343ebe6ab81a1aac3e5aa3a95b65d8299fc28bfbc80a9807a9e350a3",
+  "inferencia_executada": false
+}

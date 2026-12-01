@@ -1,0 +1,425 @@
+{
+  "status": "dentro_do_orcamento_estimado",
+  "aviso": "PROPOSTA EDUCACIONAL COM ESTIMATIVAS NAO VERIFICADAS. Nao houve pesquisa de precos ao vivo, reserva ou compra. Confirme precos, disponibilidade e condicoes antes de contratar.",
+  "proposta": {
+    "titulo": "Proposta educacional de viagem — estimativa não verificada",
+    "resumo": "Grupo informado: 2 adulto(s) e 1 criança(s), em 1 quarto(s). Roteiro de 5 dia(s) e 4 noite(s); as atividades por dia estão detalhadas no roteiro. Proposta educacional com estimativas não verificadas. Destino e opções constam nos dados de origem dos especialistas. O total estimado calculado está dentro do teto informado; isso não garante viabilidade comercial. Confirme preços, disponibilidade e condições antes de decidir; nenhuma reserva ou compra foi realizada.",
+    "roteiro": [
+      {
+        "dia": 1,
+        "atividade": "Passeio cultural didatico 1"
+      },
+      {
+        "dia": 2,
+        "atividade": "Passeio cultural didatico 2"
+      },
+      {
+        "dia": 3,
+        "atividade": "Passeio cultural didatico 3"
+      },
+      {
+        "dia": 4,
+        "atividade": "Passeio cultural didatico 4"
+      },
+      {
+        "dia": 5,
+        "atividade": "Passeio cultural didatico 5"
+      }
+    ],
+    "pendencias": [
+      "financeiro: Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+      "financeiro: Saldo estimado R$ 3.820,00.",
+      "financeiro: Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00.",
+      "Confirmar preços, disponibilidade e condições antes de decidir."
+    ]
+  },
+  "dados_proposta": {
+    "natureza": "Sugestoes dos especialistas, nao verificadas; nao representam reservas ou cotacoes.",
+    "destino": {
+      "destino_escolhido": "Joao Pessoa",
+      "justificativa": "Destino solicitado.",
+      "alternativa": "Rever somente com consentimento.",
+      "alertas": []
+    },
+    "transporte": {
+      "resumo": "Carro proprio.",
+      "itens": [
+        {
+          "descricao": "Ida volta e deslocamentos do grupo",
+          "valor_unitario_centavos": 35000,
+          "quantidade": 1
+        }
+      ],
+      "alertas": []
+    },
+    "hospedagem": {
+      "resumo": "Quarto familiar.",
+      "itens": [
+        {
+          "descricao": "Diaria quarto familiar",
+          "valor_unitario_centavos": 45000,
+          "quantidade": 4
+        }
+      ],
+      "alertas": []
+    },
+    "experiencias": {
+      "resumo": "Praias e cultura.",
+      "itens": [
+        {
+          "categoria": "passeio",
+          "descricao": "Passeio por pessoa",
+          "valor_unitario_centavos": 15000,
+          "quantidade": 3
+        },
+        {
+          "categoria": "alimentacao",
+          "descricao": "Alimentacao pessoa/dia",
+          "valor_unitario_centavos": 8000,
+          "quantidade": 15
+        }
+      ],
+      "roteiro": [
+        {
+          "dia": 1,
+          "atividade": "Passeio cultural didatico 1"
+        },
+        {
+          "dia": 2,
+          "atividade": "Passeio cultural didatico 2"
+        },
+        {
+          "dia": 3,
+          "atividade": "Passeio cultural didatico 3"
+        },
+        {
+          "dia": 4,
+          "atividade": "Passeio cultural didatico 4"
+        },
+        {
+          "dia": 5,
+          "atividade": "Passeio cultural didatico 5"
+        }
+      ],
+      "alertas": []
+    }
+  },
+  "financeiro": {
+    "analise": "Estimativa não verificada: total R$ 4.180,00, dentro do teto R$ 8.000,00, com saldo R$ 3.820,00.",
+    "economia_sugerida": "Revisar as opções com a equipe, preservando viajantes, quantidades, alimentação e reserva. Nenhuma economia foi comprovada; qualquer alternativa exige pesquisa e novo cálculo.",
+    "alertas": [
+      "Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+      "Saldo estimado R$ 3.820,00.",
+      "Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00."
+    ]
+  },
+  "protecoes": {
+    "financeiro": {
+      "contrato": "einstein-selecao-v1",
+      "alternativa_id": "revisao_humana",
+      "selecao_ia": "Validada estruturalmente; adequação exige revisão humana",
+      "fatos_origem": "Código determinístico em centavos",
+      "sugestao_origem": "IA selecionou ID; código renderizou catálogo local",
+      "limite": "Revisão humana da adequação e nova cotação/cálculo necessários; nenhuma economia comprovada."
+    },
+    "apresentacao": {
+      "contrato": "apresentacao-composicao-v1",
+      "ordem_id": "grupo_primeiro",
+      "selecao_ia": "IA selecionou organização editorial; código montou título/resumo e copiou roteiro/pendências",
+      "limite": "Não valida os fatos dos especialistas. Roteiro, pendências e dados de origem preservam texto das fontes; adequação exige revisão humana."
+    }
+  },
+  "custos": {
+    "moeda": "BRL",
+    "natureza": "estimativa educacional nao verificada",
+    "itens": [
+      {
+        "categoria": "transporte",
+        "descricao": "Ida volta e deslocamentos do grupo",
+        "valor_unitario_centavos": 35000,
+        "quantidade": 1,
+        "subtotal_centavos": 35000
+      },
+      {
+        "categoria": "hospedagem",
+        "descricao": "Diaria quarto familiar",
+        "valor_unitario_centavos": 45000,
+        "quantidade": 4,
+        "subtotal_centavos": 180000
+      },
+      {
+        "categoria": "passeio",
+        "descricao": "Passeio por pessoa",
+        "valor_unitario_centavos": 15000,
+        "quantidade": 3,
+        "subtotal_centavos": 45000
+      },
+      {
+        "categoria": "alimentacao",
+        "descricao": "Alimentacao pessoa/dia",
+        "valor_unitario_centavos": 8000,
+        "quantidade": 15,
+        "subtotal_centavos": 120000
+      }
+    ],
+    "subtotal_centavos": 380000,
+    "reserva_percentual": 10,
+    "reserva_centavos": 38000,
+    "total_centavos": 418000,
+    "teto_centavos": 800000,
+    "saldo_centavos": 382000,
+    "excedente_centavos": 0,
+    "dentro_orcamento": true
+  },
+  "perfil": {
+    "origem": "Recife",
+    "destino_desejado": "Joao Pessoa",
+    "periodo": "10 a 14/07/2027",
+    "dias": 5,
+    "noites": 4,
+    "adultos": 2,
+    "criancas": 1,
+    "quartos": 1,
+    "orcamento_centavos": 800000,
+    "preferencias": [
+      "carro proprio"
+    ],
+    "pendencias": [],
+    "premissas": []
+  },
+  "revisao_orquestrador": {
+    "parecer": "coerente",
+    "conflitos": [],
+    "orientacao_apresentacao": "Mostrar estimativas."
+  },
+  "pendencias": [
+    "financeiro: Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+    "financeiro: Saldo estimado R$ 3.820,00.",
+    "financeiro: Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00.",
+    "Confirmar preços, disponibilidade e condições antes de decidir."
+  ],
+  "premissas": [],
+  "proposta_markdown": "# Proposta educacional de viagem — estimativa não verificada\n\nPROPOSTA EDUCACIONAL COM ESTIMATIVAS NAO VERIFICADAS. Nao houve pesquisa de precos ao vivo, reserva ou compra. Confirme precos, disponibilidade e condicoes antes de contratar.\n\n**Status:** dentro_do_orcamento_estimado\n\nGrupo informado: 2 adulto(s) e 1 criança(s), em 1 quarto(s). Roteiro de 5 dia(s) e 4 noite(s); as atividades por dia estão detalhadas no roteiro. Proposta educacional com estimativas não verificadas. Destino e opções constam nos dados de origem dos especialistas. O total estimado calculado está dentro do teto informado; isso não garante viabilidade comercial. Confirme preços, disponibilidade e condições antes de decidir; nenhuma reserva ou compra foi realizada.\n\n## Sugestoes dos especialistas (nao verificadas)\n\nSugestoes dos especialistas, nao verificadas; nao representam reservas ou cotacoes.\n\n- Destino sugerido: Joao Pessoa\n\n- Transporte sugerido: Carro proprio.\n\n- Hospedagem sugerida: Quarto familiar.\n\n## Roteiro sugerido (nao verificado)\n\n- Dia 1: Passeio cultural didatico 1\n\n- Dia 2: Passeio cultural didatico 2\n\n- Dia 3: Passeio cultural didatico 3\n\n- Dia 4: Passeio cultural didatico 4\n\n- Dia 5: Passeio cultural didatico 5\n\n## Custos estimados\n\n- Ida volta e deslocamentos do grupo: 1 x R$ 350,00 = R$ 350,00\n\n- Diaria quarto familiar: 4 x R$ 450,00 = R$ 1800,00\n\n- Passeio por pessoa: 3 x R$ 150,00 = R$ 450,00\n\n- Alimentacao pessoa/dia: 15 x R$ 80,00 = R$ 1200,00\n\n- Reserva de contingencia (10%): R$ 380,00\n\n**Total estimado: R$ 4180,00**\n\nTeto informado: R$ 8000,00\n\nSaldo estimado: R$ 3820,00\n\n## Pendencias e verificacoes\n\n- financeiro: Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.\n\n- financeiro: Saldo estimado R$ 3.820,00.\n\n- financeiro: Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00.\n\n- Confirmar preços, disponibilidade e condições antes de decidir.",
+  "interacoes": [
+    {
+      "agente": "perfil",
+      "fase": null,
+      "saida": {
+        "origem": "Recife",
+        "destino_desejado": "Joao Pessoa",
+        "periodo": "10 a 14/07/2027",
+        "dias": 5,
+        "noites": 4,
+        "adultos": 2,
+        "criancas": 1,
+        "quartos": 1,
+        "orcamento_centavos": 800000,
+        "preferencias": [
+          "carro proprio"
+        ],
+        "pendencias": [],
+        "premissas": []
+      },
+      "duracao_ms": 65,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "orquestrador",
+      "fase": "planejar",
+      "saida": {
+        "objetivo": "Viagem familiar.",
+        "instrucoes": {
+          "destinos": "Preservar perfil e estimativas.",
+          "transporte": "Preservar perfil e estimativas.",
+          "hospedagem": "Preservar perfil e estimativas.",
+          "experiencias": "Preservar perfil e estimativas.",
+          "financeiro": "Preservar perfil e estimativas.",
+          "apresentacao": "Preservar perfil e estimativas."
+        },
+        "restricoes": [
+          "Sem reservas."
+        ]
+      },
+      "duracao_ms": 47,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "destinos",
+      "fase": null,
+      "saida": {
+        "destino_escolhido": "Joao Pessoa",
+        "justificativa": "Destino solicitado.",
+        "alternativa": "Rever somente com consentimento.",
+        "alertas": []
+      },
+      "duracao_ms": 64,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "transporte",
+      "fase": null,
+      "saida": {
+        "resumo": "Carro proprio.",
+        "itens": [
+          {
+            "descricao": "Ida volta e deslocamentos do grupo",
+            "valor_unitario_centavos": 35000,
+            "quantidade": 1
+          }
+        ],
+        "alertas": []
+      },
+      "duracao_ms": 75,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "hospedagem",
+      "fase": null,
+      "saida": {
+        "resumo": "Quarto familiar.",
+        "itens": [
+          {
+            "descricao": "Diaria quarto familiar",
+            "valor_unitario_centavos": 45000,
+            "quantidade": 4
+          }
+        ],
+        "alertas": []
+      },
+      "duracao_ms": 73,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "experiencias",
+      "fase": null,
+      "saida": {
+        "resumo": "Praias e cultura.",
+        "itens": [
+          {
+            "categoria": "passeio",
+            "descricao": "Passeio por pessoa",
+            "valor_unitario_centavos": 15000,
+            "quantidade": 3
+          },
+          {
+            "categoria": "alimentacao",
+            "descricao": "Alimentacao pessoa/dia",
+            "valor_unitario_centavos": 8000,
+            "quantidade": 15
+          }
+        ],
+        "roteiro": [
+          {
+            "dia": 1,
+            "atividade": "Passeio cultural didatico 1"
+          },
+          {
+            "dia": 2,
+            "atividade": "Passeio cultural didatico 2"
+          },
+          {
+            "dia": 3,
+            "atividade": "Passeio cultural didatico 3"
+          },
+          {
+            "dia": 4,
+            "atividade": "Passeio cultural didatico 4"
+          },
+          {
+            "dia": 5,
+            "atividade": "Passeio cultural didatico 5"
+          }
+        ],
+        "alertas": []
+      },
+      "duracao_ms": 70,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "financeiro_selecao",
+      "fase": null,
+      "saida": {
+        "alternativa_id": "revisao_humana"
+      },
+      "duracao_ms": 71,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "orquestrador",
+      "fase": "revisar",
+      "saida": {
+        "parecer": "coerente",
+        "conflitos": [],
+        "orientacao_apresentacao": "Mostrar estimativas."
+      },
+      "duracao_ms": 64,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "agente": "apresentacao_composicao",
+      "fase": null,
+      "saida": {
+        "ordem_id": "grupo_primeiro"
+      },
+      "duracao_ms": 87,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    }
+  ],
+  "metadados": {
+    "modelo": "nao utilizado",
+    "chamadas_llm": 0,
+    "papeis": [
+      "perfil",
+      "orquestrador",
+      "destinos",
+      "transporte",
+      "hospedagem",
+      "experiencias",
+      "financeiro",
+      "apresentacao"
+    ],
+    "tempo_total_ms": 1266,
+    "custo_api_usd": 0,
+    "origem_custos": "fixtures didaticas fixas; nao verificados",
+    "validacao_humana_necessaria": true,
+    "etapas_simuladas": 9
+  },
+  "modo_execucao": "SIMULADO_SEM_IA",
+  "aviso_simulacao": "Respostas didaticas fixas. Nao houve inferencia de modelo nem pesquisa de precos."
+}

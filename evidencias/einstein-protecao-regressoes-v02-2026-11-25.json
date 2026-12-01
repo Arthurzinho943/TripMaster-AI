@@ -1,0 +1,119 @@
+{
+  "story": "TM-001 AC-04/AC-05/AC-06",
+  "modo": "Simulação local dos nós serializados; sem LM Studio ou motor n8n",
+  "workflow_sha256": "84fb47499f6f59ce981d742b3fff2103e9d8d4d1d26f165bc27e19410a899252",
+  "iniciado_em": "2026-11-25T21:23:33.475Z",
+  "testes": [
+    {
+      "nome": "E03 fatos/alertas/catálogo em cada ID permitido",
+      "passou": true
+    },
+    {
+      "nome": "E04 fatos/alertas/catálogo em cada ID permitido",
+      "passou": true
+    },
+    {
+      "nome": "E05 fatos/alertas/catálogo em cada ID permitido",
+      "passou": true
+    },
+    {
+      "nome": "E06 fatos/alertas/catálogo em cada ID permitido",
+      "passou": true
+    },
+    {
+      "nome": "E07 fatos/alertas/catálogo em cada ID permitido",
+      "passou": true
+    },
+    {
+      "nome": "E09 fatos/alertas/catálogo em cada ID permitido",
+      "passou": true
+    },
+    {
+      "nome": "E10 fatos/alertas/catálogo em cada ID permitido",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita desconhecido sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita herdado_proto sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita herdado_constructor sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita tipo_numero sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita tipo_null sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita tipo_array sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita ausente sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita extra_alertas sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita catalogo_injetado sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita legado_prosa sem fallback",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita json_invalido",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita truncado",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita thinking",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita erro_http_envelope",
+      "passou": true
+    },
+    {
+      "nome": "Rejeita choices_ausente",
+      "passou": true
+    },
+    {
+      "nome": "Não gera resultado público sem seleção validada",
+      "passou": true
+    },
+    {
+      "nome": "Catálogo/schema/adulteração de conclusão enviados não viram autoridade",
+      "passou": true
+    },
+    {
+      "nome": "Subtotal zero não equivale a categoria ausente; IDs inaplicáveis rejeitados",
+      "passou": true
+    },
+    {
+      "nome": "Categoria alimentação ausente gera somente ausência factual",
+      "passou": true
+    },
+    {
+      "nome": "Descrição com instrução não é enviada e não muda fatos/alternativas",
+      "passou": true
+    }
+  ],
+  "concluido_em": "2026-11-25T21:23:33.790Z",
+  "total": 27,
+  "passaram": 27
+}

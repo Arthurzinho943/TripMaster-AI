@@ -1,0 +1,239 @@
+PASSO A PASSO DO GRUPO - TRIPMASTER AI
+
+Galera, este é o passo a passo para preparar, testar e entregar o agente de cada um para a integração do TripMaster.
+
+Cada pessoa testa o seu agente individualmente. Depois reuniremos as configurações em um fluxo central no n8n, no computador da apresentação.
+
+1. SEPAREM O MATERIAL DO AGENTE
+
+Tenham em mãos o PDF do seu agente e identifiquem:
+- System Message: instruções do agente.
+- Entrada: dados que ele recebe.
+- Saída: campos e formatos que ele precisa devolver.
+
+Preservem os nomes e tipos dos campos. Se precisarem mudar o formato, avisem antes: outro agente pode depender desses dados.
+
+2. INSTALEM O N8N LOCAL
+
+Para seguir a configuração usada no projeto, instalem o Node.js 24.x pelo site oficial:
+https://nodejs.org/en/download
+
+Abram o PowerShell e executem uma linha por vez:
+
+node --version
+npm.cmd --version
+
+Os comandos devem mostrar uma versão. Para iniciar a versão do n8n usada no projeto:
+
+$env:N8N_LISTEN_ADDRESS = '127.0.0.1'
+$env:N8N_HOST = 'localhost'
+$env:N8N_PORT = '5678'
+npx.cmd --yes n8n@2.47.7 start
+
+Na primeira vez o download pode demorar. Mantenham o terminal aberto enquanto usarem o n8n. Não iniciem outra instância se ele já estiver funcionando.
+
+Abram no navegador:
+http://localhost:5678
+
+Façam o cadastro local solicitado. Estamos usando n8n Community no computador, sem depender do período de teste do Cloud.
+
+Documentação:
+https://docs.n8n.io/hosting/installation/npm/
+
+3. INSTALEM O LM STUDIO E CARREGUEM UM MODELO
+
+Baixem o aplicativo:
+https://lmstudio.ai/download
+
+Depois:
+- Abram a busca de modelos.
+- Escolham um modelo compatível com o computador e com a tarefa.
+- Confiram o nome completo e a quantização antes de baixar.
+- Carreguem um modelo por vez nos testes.
+- Façam uma pergunta curta em português para conferir se responde.
+
+O Qwen 1.7B foi usado no Einstein protegido. Ele ainda não foi escolhido como modelo final de todos os agentes. Quem já está testando outro modelo deve registrar qual é e os resultados.
+
+Baixar e carregar o modelo são etapas diferentes. Confiram se ele está carregado antes de executar o agente.
+
+Documentação:
+https://lmstudio.ai/docs/app/basics/download-model
+
+4. TESTEM O PROMPT PRIMEIRO NO LM STUDIO
+
+Em uma conversa nova:
+- Coloquem o System Message no campo de instruções do sistema.
+- Enviem o exemplo de entrada do PDF como mensagem do usuário.
+- Confiram se a resposta respeita o papel e o formato de saída.
+- Guardem a entrada e a resposta.
+- Quando alterarem o prompt, repitam a mesma entrada em uma conversa nova.
+
+Não enviem apenas "você é um agente de hospedagem". Usem as instruções completas e os dados necessários.
+
+Resposta bonita não significa resposta correta. Confiram campos, quantidades, pessoas, dias, valores e informações inventadas.
+
+5. ATIVEM O SERVIDOR DO LM STUDIO
+
+Para o n8n utilizar o modelo:
+- Abram Developer no LM Studio.
+- Ativem Start Server.
+- Neste teste, mantenham n8n e LM Studio no mesmo computador.
+- Confiram o endereço e a porta.
+
+Na configuração local do projeto:
+http://127.0.0.1:1234
+
+Abram no navegador:
+http://127.0.0.1:1234/v1/models
+
+Procurem o campo id do modelo desejado e copiem exatamente esse identificador. A lista da API não substitui a conferência de que o modelo está carregado.
+
+Documentação:
+https://lmstudio.ai/docs/developer/core/server
+
+6. MONTEM UM TESTE INDIVIDUAL NO N8N
+
+Se já possuem um workflow, trabalhem em uma cópia de testes.
+
+Para quem está começando, montem esta sequência de nós:
+
+Manual Trigger -> Edit Fields -> HTTP Request -> Code
+
+Esse fluxo testa um agente por vez. O Einstein já tem um fluxo protegido específico e não deve ser substituído por este exemplo genérico.
+
+No Edit Fields, criem três campos do tipo texto:
+
+modelo: ID exato encontrado na API do LM Studio.
+prompt: System Message completo do agente.
+entrada: exemplo de entrada do PDF, preenchido com os dados do teste.
+
+Mantenham no prompt a orientação de responder somente no JSON esperado, sem Markdown.
+
+No HTTP Request, configurem:
+
+Method: POST
+URL: http://127.0.0.1:1234/v1/chat/completions
+Authentication: None, se o servidor local estiver sem autenticação. Se estiver autenticado, configurem a credencial correspondente.
+Send Body: ativado
+Body Content Type: JSON
+Specify Body: Using JSON
+
+No campo do corpo, mudem para Expression e coloquem todo este trecho:
+
+{{ JSON.stringify({
+  model: $json.modelo,
+  messages: [
+    { role: "system", content: $json.prompt },
+    { role: "user", content: $json.entrada }
+  ],
+  temperature: 0.3,
+  max_tokens: 800,
+  stream: false
+}) }}
+
+Esses parâmetros são um ponto inicial de teste. Registrem qualquer alteração necessária para o modelo escolhido.
+
+Nas opções do HTTP Request:
+- Response Format: JSON.
+- Timeout: 180000 ms.
+- Never Error: desativado.
+- Não habilitem repetição automática de falhas.
+
+Essa chamada utiliza o modelo local. Formato compatível com OpenAI não significa utilização de API paga.
+
+No último nó, Code, escolham JavaScript e usem:
+
+const resposta = $input.first().json;
+
+if (resposta.error) {
+  throw new Error("O servidor retornou um erro.");
+}
+
+const escolha = resposta.choices?.[0];
+
+if (!escolha || escolha.finish_reason !== "stop") {
+  throw new Error("Resposta ausente ou incompleta.");
+}
+
+const texto = escolha.message?.content;
+
+if (typeof texto !== "string") {
+  throw new Error("Resposta sem conteúdo textual.");
+}
+
+let dados;
+
+try {
+  dados = JSON.parse(texto.trim());
+} catch {
+  throw new Error("O agente não retornou JSON válido.");
+}
+
+if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
+  throw new Error("Era esperado um objeto JSON.");
+}
+
+return [{ json: dados }];
+
+Esse código confere a conclusão da resposta e o JSON básico. A conferência dos campos específicos e do conteúdo ainda precisa ser feita. Na integração teremos validações próprias para cada agente.
+
+Se o modelo devolver Markdown ou raciocínio junto do JSON, esse teste vai rejeitar a resposta. Confiram as instruções e as configurações do modelo; não tratem a falha como sucesso.
+
+Documentação:
+https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/
+https://lmstudio.ai/docs/developer/openai-compat/chat-completions
+
+7. EXECUTEM E CONFIRAM O RESULTADO
+
+Cliquem em Execute Workflow e abram a saída do último nó.
+
+Testem uma entrada normal e uma variação relevante. Confiram:
+
+Perfil: preserva o pedido e identifica dados ausentes.
+Destinos: respeita o destino solicitado e justifica alternativas.
+Transporte: respeita a preferência e contempla o grupo.
+Hospedagem: usa quartos e noites sem multiplicação indevida.
+Experiências: preserva participantes, dias, roteiro e alimentação.
+Financeiro: distingue saldo, teto exato e excesso.
+Apresentação: preserva roteiro, valores recebidos e pendências.
+Orquestrador: encaminha instruções e identifica conflitos; construção em conjunto.
+
+Os valores do projeto são estimativas. Não apresentem preço pesquisado, disponibilidade ou reserva como confirmados quando não houve consulta.
+
+Se der erro, guardem a mensagem e o nome do nó. Não alterem várias coisas ao mesmo tempo nem repitam chamadas indefinidamente.
+
+8. ENTREGUEM O MATERIAL PARA INTEGRAÇÃO
+
+Cada pessoa deve separar uma pasta com:
+- Prompt final em texto.
+- Nome completo do modelo, quantização e configurações.
+- Entrada utilizada no teste.
+- Resposta real recebida.
+- Campos e tipos esperados na saída.
+- Capturas ou vídeo curto mostrando a execução.
+- Workflow do n8n exportado em JSON, se já estiver montado.
+- Problemas que continuam pendentes.
+
+Para exportar, abram o menu do workflow e escolham Download. Antes de compartilhar, confiram se não há senhas, tokens ou cabeçalhos de autenticação no arquivo.
+
+Documentação:
+https://docs.n8n.io/workflows/export-import/
+
+9. COMO VAMOS FAZER A INTEGRAÇÃO
+
+Depois de receber os materiais:
+- Conferiremos os formatos de entrada e saída.
+- Reuniremos as configurações no fluxo central.
+- Ajustaremos os modelos e a execução para o computador da apresentação.
+- Conectaremos uma etapa à seguinte, conferindo os dados transmitidos.
+- Executaremos o caminho completo e guardaremos as evidências.
+
+Sequência planejada:
+
+Perfil -> Orquestrador planeja -> Destinos -> Transporte -> Hospedagem -> Experiências -> Cálculo e Financeiro -> Orquestrador revisa -> Apresentação
+
+Os agentes poderão compartilhar um modelo ou utilizar modelos diferentes, conforme os testes e a capacidade da máquina. A configuração final ainda será validada.
+
+PARA AGILIZAR AGORA
+
+Cada pessoa deve priorizar uma entrada real, uma resposta conferida e o registro da configuração utilizada. Com esse material conseguimos localizar problemas e começar a integração.

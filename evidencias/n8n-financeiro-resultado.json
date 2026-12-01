@@ -1,0 +1,141 @@
+{
+  "workflow_id": "HOZyA6vw6w7JX1v6",
+  "url": "http://localhost:5678/workflow/HOZyA6vw6w7JX1v6",
+  "status": "success",
+  "finished": true,
+  "startedAt": "2026-11-16T22:48:01.396Z",
+  "stoppedAt": "2026-11-16T22:48:57.824Z",
+  "nos_executados": [
+    "01 - Executar Financeiro",
+    "02 - Configurar Financeiro",
+    "03 - Calcular custos centavos",
+    "04 - Preparar Financeiro BRL",
+    "05 - Financeiro - LM Studio",
+    "06 - Validar resposta Financeiro",
+    "07 - Resultado Financeiro"
+  ],
+  "resultado": {
+    "status": "dentro_do_orcamento_estimado",
+    "aviso": "ESTIMATIVAS DIDATICAS NAO VERIFICADAS. Nenhuma pesquisa de precos, compra ou reserva.",
+    "valores_brl": {
+      "moeda": "BRL",
+      "natureza": "Estimativas didaticas nao verificadas; nenhuma consulta ou reserva.",
+      "teto": "R$ 8.000,00",
+      "subtotal": "R$ 3.800,00",
+      "reserva": "R$ 380,00",
+      "reserva_percentual": 10,
+      "total": "R$ 4.180,00",
+      "saldo": "R$ 3.820,00",
+      "excedente": "R$ 0,00",
+      "dentro_orcamento": true,
+      "itens": [
+        {
+          "categoria": "transporte",
+          "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+          "quantidade": 1,
+          "valor_unitario": "R$ 350,00",
+          "subtotal": "R$ 350,00"
+        },
+        {
+          "categoria": "hospedagem",
+          "descricao": "Diaria de quarto familiar",
+          "quantidade": 4,
+          "valor_unitario": "R$ 450,00",
+          "subtotal": "R$ 1.800,00"
+        },
+        {
+          "categoria": "passeio",
+          "descricao": "Passeio por pessoa",
+          "quantidade": 3,
+          "valor_unitario": "R$ 150,00",
+          "subtotal": "R$ 450,00"
+        },
+        {
+          "categoria": "alimentacao",
+          "descricao": "Alimentacao pessoa por dia",
+          "quantidade": 15,
+          "valor_unitario": "R$ 80,00",
+          "subtotal": "R$ 1.200,00"
+        }
+      ]
+    },
+    "custos_centavos": {
+      "moeda": "BRL",
+      "natureza": "estimativa educacional nao verificada",
+      "itens": [
+        {
+          "categoria": "transporte",
+          "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+          "valor_unitario_centavos": 35000,
+          "quantidade": 1,
+          "subtotal_centavos": 35000
+        },
+        {
+          "categoria": "hospedagem",
+          "descricao": "Diaria de quarto familiar",
+          "valor_unitario_centavos": 45000,
+          "quantidade": 4,
+          "subtotal_centavos": 180000
+        },
+        {
+          "categoria": "passeio",
+          "descricao": "Passeio por pessoa",
+          "valor_unitario_centavos": 15000,
+          "quantidade": 3,
+          "subtotal_centavos": 45000
+        },
+        {
+          "categoria": "alimentacao",
+          "descricao": "Alimentacao pessoa por dia",
+          "valor_unitario_centavos": 8000,
+          "quantidade": 15,
+          "subtotal_centavos": 120000
+        }
+      ],
+      "subtotal_centavos": 380000,
+      "reserva_percentual": 10,
+      "reserva_centavos": 38000,
+      "total_centavos": 418000,
+      "teto_centavos": 800000,
+      "saldo_centavos": 382000,
+      "excedente_centavos": 0,
+      "dentro_orcamento": true
+    },
+    "parecer_ia": {
+      "analise": "Estimativa de custos não verificada, com reserva de 10% do total. Todos os valores são autorizados e dentro do teto de R$8.000,00.",
+      "economia_sugerida": "Reduza o custo da hospedagem em 5% ao substituir quarto por suite, ou reprogramar passeios para dias mais baratas.",
+      "alertas": [
+        "Valor de reserva está alinhado com 10% do total (R$380,00).",
+        "Custos de alimentação e transporte são compatíveis com a quantidade contratada."
+      ]
+    },
+    "alertas": [
+      "financeiro: Valor de reserva está alinhado com 10% do total (R$380,00).",
+      "financeiro: Custos de alimentação e transporte são compatíveis com a quantidade contratada."
+    ],
+    "interacoes": [
+      {
+        "agente": "financeiro",
+        "fase": null,
+        "saida": {
+          "analise": "Estimativa de custos não verificada, com reserva de 10% do total. Todos os valores são autorizados e dentro do teto de R$8.000,00.",
+          "economia_sugerida": "Reduza o custo da hospedagem em 5% ao substituir quarto por suite, ou reprogramar passeios para dias mais baratas.",
+          "alertas": [
+            "Valor de reserva está alinhado com 10% do total (R$380,00).",
+            "Custos de alimentação e transporte são compatíveis com a quantidade contratada."
+          ]
+        },
+        "duracao_ms": 54283,
+        "usage": {
+          "prompt_tokens": 849,
+          "completion_tokens": 155,
+          "total_tokens": 1004,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ],
+    "autoridade": "Totais e status calculados em codigo. Texto da IA exige revisao humana e nao altera esses valores."
+  }
+}

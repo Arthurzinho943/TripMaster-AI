@@ -1,0 +1,623 @@
+{
+  "story": "TM-001 AC-05/AC-06",
+  "workflow_id": "0fa529ae5980bfdf",
+  "workflow_name": "TripMaster TESTES Einstein PROTEGIDO 2026-11-23",
+  "modo": "Execução real pelo CLI do motor n8n, cópia isolada teto4000; não é execução do editor",
+  "iniciado_em": "2026-11-23T13:13:09.193Z",
+  "limite_ms": 300000,
+  "broker_port": 5681,
+  "sem_retry": true,
+  "status": "success",
+  "avaliacao_semantica": "Pendente de QA",
+  "duracao_ms": 43640,
+  "concluido_em": "2026-11-23T13:13:52.842Z",
+  "exit_code": 0,
+  "signal": null,
+  "finished": true,
+  "startedAt": "2026-11-23T13:13:37.695Z",
+  "stoppedAt": "2026-11-23T13:13:52.496Z",
+  "nos": [
+    {
+      "nome": "01 - Executar Financeiro",
+      "execucoes": [
+        {
+          "startTime": 1795439617723,
+          "executionTime": 5,
+          "executionStatus": "success",
+          "executionIndex": 0,
+          "saidas": [
+            {}
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "02 - Configurar Financeiro",
+      "execucoes": [
+        {
+          "startTime": 1795439617767,
+          "executionTime": 1932,
+          "executionStatus": "success",
+          "executionIndex": 1,
+          "saidas": [
+            {
+              "config": {
+                "modelo": "qwen3-1.7b",
+                "baseUrl": "http://127.0.0.1:1234/v1",
+                "reservaPercentual": 10
+              },
+              "alertas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "03 - Calcular custos centavos",
+      "execucoes": [
+        {
+          "startTime": 1795439619710,
+          "executionTime": 13,
+          "executionStatus": "success",
+          "executionIndex": 2,
+          "saidas": [
+            {
+              "config": {
+                "modelo": "qwen3-1.7b",
+                "baseUrl": "http://127.0.0.1:1234/v1",
+                "reservaPercentual": 10
+              },
+              "orcamentoCalculado": {
+                "moeda": "BRL",
+                "natureza": "estimativa educacional nao verificada",
+                "itens": [
+                  {
+                    "categoria": "transporte",
+                    "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+                    "valor_unitario_centavos": 35000,
+                    "quantidade": 1,
+                    "subtotal_centavos": 35000
+                  },
+                  {
+                    "categoria": "hospedagem",
+                    "descricao": "Diaria de quarto familiar",
+                    "valor_unitario_centavos": 45000,
+                    "quantidade": 4,
+                    "subtotal_centavos": 180000
+                  },
+                  {
+                    "categoria": "passeio",
+                    "descricao": "Passeio por pessoa",
+                    "valor_unitario_centavos": 15000,
+                    "quantidade": 3,
+                    "subtotal_centavos": 45000
+                  },
+                  {
+                    "categoria": "alimentacao",
+                    "descricao": "Alimentacao pessoa por dia",
+                    "valor_unitario_centavos": 8000,
+                    "quantidade": 15,
+                    "subtotal_centavos": 120000
+                  }
+                ],
+                "subtotal_centavos": 380000,
+                "reserva_percentual": 10,
+                "reserva_centavos": 38000,
+                "total_centavos": 418000,
+                "teto_centavos": 400000,
+                "saldo_centavos": -18000,
+                "excedente_centavos": 18000,
+                "dentro_orcamento": false
+              },
+              "alertas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "04 - Preparar Financeiro BRL",
+      "execucoes": [
+        {
+          "startTime": 1795439619733,
+          "executionTime": 44,
+          "executionStatus": "success",
+          "executionIndex": 3,
+          "saidas": [
+            {
+              "config": {
+                "modelo": "qwen3-1.7b",
+                "baseUrl": "http://127.0.0.1:1234/v1",
+                "reservaPercentual": 10
+              },
+              "orcamentoCalculado": {
+                "moeda": "BRL",
+                "natureza": "estimativa educacional nao verificada",
+                "itens": [
+                  {
+                    "categoria": "transporte",
+                    "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+                    "valor_unitario_centavos": 35000,
+                    "quantidade": 1,
+                    "subtotal_centavos": 35000
+                  },
+                  {
+                    "categoria": "hospedagem",
+                    "descricao": "Diaria de quarto familiar",
+                    "valor_unitario_centavos": 45000,
+                    "quantidade": 4,
+                    "subtotal_centavos": 180000
+                  },
+                  {
+                    "categoria": "passeio",
+                    "descricao": "Passeio por pessoa",
+                    "valor_unitario_centavos": 15000,
+                    "quantidade": 3,
+                    "subtotal_centavos": 45000
+                  },
+                  {
+                    "categoria": "alimentacao",
+                    "descricao": "Alimentacao pessoa por dia",
+                    "valor_unitario_centavos": 8000,
+                    "quantidade": 15,
+                    "subtotal_centavos": 120000
+                  }
+                ],
+                "subtotal_centavos": 380000,
+                "reserva_percentual": 10,
+                "reserva_centavos": 38000,
+                "total_centavos": 418000,
+                "teto_centavos": 400000,
+                "saldo_centavos": -18000,
+                "excedente_centavos": 18000,
+                "dentro_orcamento": false
+              },
+              "valores_formatados": {
+                "moeda": "BRL",
+                "natureza": "Estimativas didaticas nao verificadas; nenhuma consulta ou reserva.",
+                "teto": "R$ 4.000,00",
+                "subtotal": "R$ 3.800,00",
+                "reserva": "R$ 380,00",
+                "reserva_percentual": 10,
+                "total": "R$ 4.180,00",
+                "saldo": "-R$ 180,00",
+                "excedente": "R$ 180,00",
+                "dentro_orcamento": false,
+                "itens": [
+                  {
+                    "categoria": "transporte",
+                    "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+                    "quantidade": 1,
+                    "valor_unitario": "R$ 350,00",
+                    "subtotal": "R$ 350,00"
+                  },
+                  {
+                    "categoria": "hospedagem",
+                    "descricao": "Diaria de quarto familiar",
+                    "quantidade": 4,
+                    "valor_unitario": "R$ 450,00",
+                    "subtotal": "R$ 1.800,00"
+                  },
+                  {
+                    "categoria": "passeio",
+                    "descricao": "Passeio por pessoa",
+                    "quantidade": 3,
+                    "valor_unitario": "R$ 150,00",
+                    "subtotal": "R$ 450,00"
+                  },
+                  {
+                    "categoria": "alimentacao",
+                    "descricao": "Alimentacao pessoa por dia",
+                    "quantidade": 15,
+                    "valor_unitario": "R$ 80,00",
+                    "subtotal": "R$ 1.200,00"
+                  }
+                ],
+                "conclusao_calculada": "Estimativa não verificada: total R$ 4.180,00, acima do teto R$ 4.000,00, com excedente R$ 180,00."
+              },
+              "alertas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "05 - Financeiro - LM Studio",
+      "execucoes": [
+        {
+          "startTime": 1795439619788,
+          "executionTime": 12374,
+          "executionStatus": "success",
+          "executionIndex": 4,
+          "saidas": [
+            {
+              "modelo": "qwen3-1.7b",
+              "usage": {
+                "prompt_tokens": 777,
+                "completion_tokens": 21,
+                "total_tokens": 798,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop",
+              "conteudo": "{\"alternativa_id\":\"comparar_hospedagem_equivalente\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "06 - Validar resposta Financeiro",
+      "execucoes": [
+        {
+          "startTime": 1795439632195,
+          "executionTime": 202,
+          "executionStatus": "success",
+          "executionIndex": 5,
+          "saidas": [
+            {
+              "config": {
+                "modelo": "qwen3-1.7b",
+                "baseUrl": "http://127.0.0.1:1234/v1",
+                "reservaPercentual": 10
+              },
+              "orcamentoCalculado": {
+                "moeda": "BRL",
+                "natureza": "estimativa educacional nao verificada",
+                "itens": [
+                  {
+                    "categoria": "transporte",
+                    "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+                    "valor_unitario_centavos": 35000,
+                    "quantidade": 1,
+                    "subtotal_centavos": 35000
+                  },
+                  {
+                    "categoria": "hospedagem",
+                    "descricao": "Diaria de quarto familiar",
+                    "valor_unitario_centavos": 45000,
+                    "quantidade": 4,
+                    "subtotal_centavos": 180000
+                  },
+                  {
+                    "categoria": "passeio",
+                    "descricao": "Passeio por pessoa",
+                    "valor_unitario_centavos": 15000,
+                    "quantidade": 3,
+                    "subtotal_centavos": 45000
+                  },
+                  {
+                    "categoria": "alimentacao",
+                    "descricao": "Alimentacao pessoa por dia",
+                    "valor_unitario_centavos": 8000,
+                    "quantidade": 15,
+                    "subtotal_centavos": 120000
+                  }
+                ],
+                "subtotal_centavos": 380000,
+                "reserva_percentual": 10,
+                "reserva_centavos": 38000,
+                "total_centavos": 418000,
+                "teto_centavos": 400000,
+                "saldo_centavos": -18000,
+                "excedente_centavos": 18000,
+                "dentro_orcamento": false
+              },
+              "valores_formatados": {
+                "moeda": "BRL",
+                "natureza": "Estimativas didaticas nao verificadas; nenhuma consulta ou reserva.",
+                "teto": "R$ 4.000,00",
+                "subtotal": "R$ 3.800,00",
+                "reserva": "R$ 380,00",
+                "reserva_percentual": 10,
+                "total": "R$ 4.180,00",
+                "saldo": "-R$ 180,00",
+                "excedente": "R$ 180,00",
+                "dentro_orcamento": false,
+                "itens": [
+                  {
+                    "categoria": "transporte",
+                    "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+                    "quantidade": 1,
+                    "valor_unitario": "R$ 350,00",
+                    "subtotal": "R$ 350,00"
+                  },
+                  {
+                    "categoria": "hospedagem",
+                    "descricao": "Diaria de quarto familiar",
+                    "quantidade": 4,
+                    "valor_unitario": "R$ 450,00",
+                    "subtotal": "R$ 1.800,00"
+                  },
+                  {
+                    "categoria": "passeio",
+                    "descricao": "Passeio por pessoa",
+                    "quantidade": 3,
+                    "valor_unitario": "R$ 150,00",
+                    "subtotal": "R$ 450,00"
+                  },
+                  {
+                    "categoria": "alimentacao",
+                    "descricao": "Alimentacao pessoa por dia",
+                    "quantidade": 15,
+                    "valor_unitario": "R$ 80,00",
+                    "subtotal": "R$ 1.200,00"
+                  }
+                ],
+                "conclusao_calculada": "Estimativa não verificada: total R$ 4.180,00, acima do teto R$ 4.000,00, com excedente R$ 180,00."
+              },
+              "financeiro": {
+                "analise": "Estimativa não verificada: total R$ 4.180,00, acima do teto R$ 4.000,00, com excedente R$ 180,00.",
+                "economia_sugerida": "Pesquisar outra hospedagem com condições equivalentes, preservando a capacidade para o grupo e as quantidades informadas. Confirmar preço e disponibilidade e recalcular antes de decidir; economia não garantida.",
+                "alertas": [
+                  "Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+                  "Total estimado acima do teto em R$ 180,00; revisar opções e recalcular.",
+                  "Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00."
+                ]
+              },
+              "financeiro_selecao": {
+                "alternativa_id": "comparar_hospedagem_equivalente"
+              },
+              "financeiro_protecao": {
+                "contrato": "einstein-selecao-v1",
+                "alternativa_id": "comparar_hospedagem_equivalente",
+                "selecao_ia": "Validada estruturalmente; adequação exige revisão humana",
+                "fatos_origem": "Código determinístico em centavos",
+                "sugestao_origem": "IA selecionou ID; código renderizou catálogo local",
+                "limite": "Revisão humana da adequação e nova cotação/cálculo necessários; nenhuma economia comprovada."
+              },
+              "alertas": [
+                "financeiro: Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+                "financeiro: Total estimado acima do teto em R$ 180,00; revisar opções e recalcular.",
+                "financeiro: Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "07 - Resultado Financeiro",
+      "execucoes": [
+        {
+          "startTime": 1795439632434,
+          "executionTime": 31,
+          "executionStatus": "success",
+          "executionIndex": 6,
+          "saidas": [
+            {
+              "protecao": {
+                "contrato": "einstein-selecao-v1",
+                "alternativa_id": "comparar_hospedagem_equivalente",
+                "selecao_ia": "Validada estruturalmente; adequação exige revisão humana",
+                "fatos_origem": "Código determinístico em centavos",
+                "sugestao_origem": "IA selecionou ID; código renderizou catálogo local",
+                "limite": "Revisão humana da adequação e nova cotação/cálculo necessários; nenhuma economia comprovada."
+              },
+              "status": "fora_do_orcamento",
+              "aviso": "ESTIMATIVAS DIDATICAS NAO VERIFICADAS. Nenhuma pesquisa de precos, compra ou reserva.",
+              "valores_brl": {
+                "moeda": "BRL",
+                "natureza": "Estimativas didaticas nao verificadas; nenhuma consulta ou reserva.",
+                "teto": "R$ 4.000,00",
+                "subtotal": "R$ 3.800,00",
+                "reserva": "R$ 380,00",
+                "reserva_percentual": 10,
+                "total": "R$ 4.180,00",
+                "saldo": "-R$ 180,00",
+                "excedente": "R$ 180,00",
+                "dentro_orcamento": false,
+                "itens": [
+                  {
+                    "categoria": "transporte",
+                    "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+                    "quantidade": 1,
+                    "valor_unitario": "R$ 350,00",
+                    "subtotal": "R$ 350,00"
+                  },
+                  {
+                    "categoria": "hospedagem",
+                    "descricao": "Diaria de quarto familiar",
+                    "quantidade": 4,
+                    "valor_unitario": "R$ 450,00",
+                    "subtotal": "R$ 1.800,00"
+                  },
+                  {
+                    "categoria": "passeio",
+                    "descricao": "Passeio por pessoa",
+                    "quantidade": 3,
+                    "valor_unitario": "R$ 150,00",
+                    "subtotal": "R$ 450,00"
+                  },
+                  {
+                    "categoria": "alimentacao",
+                    "descricao": "Alimentacao pessoa por dia",
+                    "quantidade": 15,
+                    "valor_unitario": "R$ 80,00",
+                    "subtotal": "R$ 1.200,00"
+                  }
+                ],
+                "conclusao_calculada": "Estimativa não verificada: total R$ 4.180,00, acima do teto R$ 4.000,00, com excedente R$ 180,00."
+              },
+              "custos_centavos": {
+                "moeda": "BRL",
+                "natureza": "estimativa educacional nao verificada",
+                "itens": [
+                  {
+                    "categoria": "transporte",
+                    "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+                    "valor_unitario_centavos": 35000,
+                    "quantidade": 1,
+                    "subtotal_centavos": 35000
+                  },
+                  {
+                    "categoria": "hospedagem",
+                    "descricao": "Diaria de quarto familiar",
+                    "valor_unitario_centavos": 45000,
+                    "quantidade": 4,
+                    "subtotal_centavos": 180000
+                  },
+                  {
+                    "categoria": "passeio",
+                    "descricao": "Passeio por pessoa",
+                    "valor_unitario_centavos": 15000,
+                    "quantidade": 3,
+                    "subtotal_centavos": 45000
+                  },
+                  {
+                    "categoria": "alimentacao",
+                    "descricao": "Alimentacao pessoa por dia",
+                    "valor_unitario_centavos": 8000,
+                    "quantidade": 15,
+                    "subtotal_centavos": 120000
+                  }
+                ],
+                "subtotal_centavos": 380000,
+                "reserva_percentual": 10,
+                "reserva_centavos": 38000,
+                "total_centavos": 418000,
+                "teto_centavos": 400000,
+                "saldo_centavos": -18000,
+                "excedente_centavos": 18000,
+                "dentro_orcamento": false
+              },
+              "parecer_ia": {
+                "analise": "Estimativa não verificada: total R$ 4.180,00, acima do teto R$ 4.000,00, com excedente R$ 180,00.",
+                "economia_sugerida": "Pesquisar outra hospedagem com condições equivalentes, preservando a capacidade para o grupo e as quantidades informadas. Confirmar preço e disponibilidade e recalcular antes de decidir; economia não garantida.",
+                "alertas": [
+                  "Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+                  "Total estimado acima do teto em R$ 180,00; revisar opções e recalcular.",
+                  "Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00."
+                ]
+              },
+              "alertas": [
+                "financeiro: Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+                "financeiro: Total estimado acima do teto em R$ 180,00; revisar opções e recalcular.",
+                "financeiro: Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00."
+              ],
+              "autoridade": "Totais, análise e alertas calculados em código. IA escolhe uma alternativa do catálogo local; código renderiza o texto. Adequação exige revisão humana e novas cotações."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resultado": {
+    "protecao": {
+      "contrato": "einstein-selecao-v1",
+      "alternativa_id": "comparar_hospedagem_equivalente",
+      "selecao_ia": "Validada estruturalmente; adequação exige revisão humana",
+      "fatos_origem": "Código determinístico em centavos",
+      "sugestao_origem": "IA selecionou ID; código renderizou catálogo local",
+      "limite": "Revisão humana da adequação e nova cotação/cálculo necessários; nenhuma economia comprovada."
+    },
+    "status": "fora_do_orcamento",
+    "aviso": "ESTIMATIVAS DIDATICAS NAO VERIFICADAS. Nenhuma pesquisa de precos, compra ou reserva.",
+    "valores_brl": {
+      "moeda": "BRL",
+      "natureza": "Estimativas didaticas nao verificadas; nenhuma consulta ou reserva.",
+      "teto": "R$ 4.000,00",
+      "subtotal": "R$ 3.800,00",
+      "reserva": "R$ 380,00",
+      "reserva_percentual": 10,
+      "total": "R$ 4.180,00",
+      "saldo": "-R$ 180,00",
+      "excedente": "R$ 180,00",
+      "dentro_orcamento": false,
+      "itens": [
+        {
+          "categoria": "transporte",
+          "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+          "quantidade": 1,
+          "valor_unitario": "R$ 350,00",
+          "subtotal": "R$ 350,00"
+        },
+        {
+          "categoria": "hospedagem",
+          "descricao": "Diaria de quarto familiar",
+          "quantidade": 4,
+          "valor_unitario": "R$ 450,00",
+          "subtotal": "R$ 1.800,00"
+        },
+        {
+          "categoria": "passeio",
+          "descricao": "Passeio por pessoa",
+          "quantidade": 3,
+          "valor_unitario": "R$ 150,00",
+          "subtotal": "R$ 450,00"
+        },
+        {
+          "categoria": "alimentacao",
+          "descricao": "Alimentacao pessoa por dia",
+          "quantidade": 15,
+          "valor_unitario": "R$ 80,00",
+          "subtotal": "R$ 1.200,00"
+        }
+      ],
+      "conclusao_calculada": "Estimativa não verificada: total R$ 4.180,00, acima do teto R$ 4.000,00, com excedente R$ 180,00."
+    },
+    "custos_centavos": {
+      "moeda": "BRL",
+      "natureza": "estimativa educacional nao verificada",
+      "itens": [
+        {
+          "categoria": "transporte",
+          "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+          "valor_unitario_centavos": 35000,
+          "quantidade": 1,
+          "subtotal_centavos": 35000
+        },
+        {
+          "categoria": "hospedagem",
+          "descricao": "Diaria de quarto familiar",
+          "valor_unitario_centavos": 45000,
+          "quantidade": 4,
+          "subtotal_centavos": 180000
+        },
+        {
+          "categoria": "passeio",
+          "descricao": "Passeio por pessoa",
+          "valor_unitario_centavos": 15000,
+          "quantidade": 3,
+          "subtotal_centavos": 45000
+        },
+        {
+          "categoria": "alimentacao",
+          "descricao": "Alimentacao pessoa por dia",
+          "valor_unitario_centavos": 8000,
+          "quantidade": 15,
+          "subtotal_centavos": 120000
+        }
+      ],
+      "subtotal_centavos": 380000,
+      "reserva_percentual": 10,
+      "reserva_centavos": 38000,
+      "total_centavos": 418000,
+      "teto_centavos": 400000,
+      "saldo_centavos": -18000,
+      "excedente_centavos": 18000,
+      "dentro_orcamento": false
+    },
+    "parecer_ia": {
+      "analise": "Estimativa não verificada: total R$ 4.180,00, acima do teto R$ 4.000,00, com excedente R$ 180,00.",
+      "economia_sugerida": "Pesquisar outra hospedagem com condições equivalentes, preservando a capacidade para o grupo e as quantidades informadas. Confirmar preço e disponibilidade e recalcular antes de decidir; economia não garantida.",
+      "alertas": [
+        "Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+        "Total estimado acima do teto em R$ 180,00; revisar opções e recalcular.",
+        "Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00."
+      ]
+    },
+    "alertas": [
+      "financeiro: Estimativas didáticas não verificadas; confirme preços e disponibilidade antes de decidir.",
+      "financeiro: Total estimado acima do teto em R$ 180,00; revisar opções e recalcular.",
+      "financeiro: Reserva de 10% calculada sobre o subtotal R$ 3.800,00, no valor R$ 380,00."
+    ],
+    "autoridade": "Totais, análise e alertas calculados em código. IA escolhe uma alternativa do catálogo local; código renderiza o texto. Adequação exige revisão humana e novas cotações."
+  },
+  "etapas_concluidas": 7,
+  "captura_bytes": {
+    "stdout": 40157,
+    "stderr": 0
+  }
+}

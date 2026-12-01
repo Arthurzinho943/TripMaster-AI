@@ -1,0 +1,53 @@
+{
+  "story": "TM-001 AC-05/AC-06",
+  "criado_em": "2026-11-21T20:48:52.168Z",
+  "original_id": "HOZyA6vw6w7JX1v6",
+  "copia_id": "e153a8e3e72d50c4",
+  "copia_nome": "TripMaster TESTES Einstein 2026-11-21",
+  "active": false,
+  "diferencas_parametros_banco_vs_local": [],
+  "conexoes_iguais": true,
+  "calculo": {
+    "moeda": "BRL",
+    "natureza": "estimativa educacional nao verificada",
+    "itens": [
+      {
+        "categoria": "transporte",
+        "descricao": "Combustivel, pedagios e deslocamentos do grupo",
+        "valor_unitario_centavos": 35000,
+        "quantidade": 1,
+        "subtotal_centavos": 35000
+      },
+      {
+        "categoria": "hospedagem",
+        "descricao": "Diaria de quarto familiar",
+        "valor_unitario_centavos": 45000,
+        "quantidade": 4,
+        "subtotal_centavos": 180000
+      },
+      {
+        "categoria": "passeio",
+        "descricao": "Passeio por pessoa",
+        "valor_unitario_centavos": 15000,
+        "quantidade": 3,
+        "subtotal_centavos": 45000
+      },
+      {
+        "categoria": "alimentacao",
+        "descricao": "Alimentacao pessoa por dia",
+        "valor_unitario_centavos": 8000,
+        "quantidade": 15,
+        "subtotal_centavos": 120000
+      }
+    ],
+    "subtotal_centavos": 380000,
+    "reserva_percentual": 10,
+    "reserva_centavos": 38000,
+    "total_centavos": 418000,
+    "teto_centavos": 400000,
+    "saldo_centavos": -18000,
+    "excedente_centavos": 18000,
+    "dentro_orcamento": false
+  },
+  "inferencia_executada": false
+}
